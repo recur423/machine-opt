@@ -1,0 +1,2 @@
+quota,beam,cases,methods,min_preferred_coarse_flex
+4,6,6,energy_margin|archive_immediate|archive_q|archive_graph_q|matched_immediate|matched_q|matched_graph_q|repair_immediate|repair_q|repair_graph_q,1.015

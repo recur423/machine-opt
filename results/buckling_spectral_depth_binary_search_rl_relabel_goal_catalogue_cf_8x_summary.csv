@@ -1,0 +1,3 @@
+case,scenario,target,verified_8x,steps,max_axial,max_lateral,min_buckling,final_buckling
+CF01_Shore70,lower_clamp,s000002,True,8.0,1.0,1.000684731907976,1.0,1.027413590098326
+CF03_Shore95,upper_clamp,,,,,,,

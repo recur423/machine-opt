@@ -1,0 +1,5 @@
+fence,relative_three_pp,bulk_pp,a_limit,b_limit,ref_limit,a_max_strain,b_max_strain
+0.12,-21.592364615544103,-30.66776127452496,max_green_strain,max_green_strain,max_green_strain,0.12043667114765957,0.12045317813325278
+0.15,-17.94869857260284,-17.948698572602826,max_green_strain,lateral_over_height,max_green_strain,0.1502956443025067,0.13536551440161956
+0.18,1.1059169885929254,1.1059169885929359,max_green_strain,lateral_over_height,lateral_over_height,0.18070288167923973,0.13533689297402268
+0.21,13.674301751499573,13.67430175149958,tail_green,lateral_over_height,lateral_over_height,0.20169435000628338,0.13533689297402268

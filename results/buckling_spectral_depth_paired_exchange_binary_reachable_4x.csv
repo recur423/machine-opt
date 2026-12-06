@@ -1,0 +1,4 @@
+case,source,target,all_switches,reachable_partial,tested,longest_prefix,decision
+EF04,s002000,s112000,20,8,144,3,unreachable
+LM03,s000000,s000220,20,16,268,4,unreachable
+LM01,s000000,s020000,8,4,28,2,unreachable

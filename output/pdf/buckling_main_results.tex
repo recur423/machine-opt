@@ -1,0 +1,30 @@
+The 37 layouts span 4 geometries. On the finer grid, 18 passed, 18 failed only buckling, and 1 failed compliance. Table~\ref{tab:spectrum} compares direct verification with the nested projection levels. The full candidate counts include the two softening scenarios separately.
+
+\begin{table}[tb]\centering
+\caption{Matched layout verification on the \(8\times\) mesh. Time is reconstructed from paired measurements of assembly, reference-basis setup, projection, and the exact solves still required.}
+\label{tab:spectrum}
+\begin{tabular}{lrrr}\toprule
+Verification & Ritz rejections & Exact candidate solves & Time (s)\\ \midrule
+Direct & 0 & 67 & 103.2 \\
+Reference modes & 0 & 67 & 107.2 \\
+One enrichment & 3 & 62 & 114.4 \\
+Two enrichments & 17 & 38 & 106.7 \\
+\bottomrule\end{tabular}
+\end{table}
+
+With two enrichments the eigenproblem count fell by 43.3\%. The reconstructed cost was 106.7 s, 3.4\% higher than direct verification on this panel. The comparison includes the 1.33 s reference-basis preparation and uses the same assembled candidate matrices and the same early-exit rule for the direct fallback. It measures a specific candidate mixture using recorded operation times.
+
+From 7 archived two-edit windows, 6 met the entry requirements and had a fully tested four-layout intermediate set. In 5 windows at least one intermediate passed. Across 5 windows in 2 held-out geometries, 7 matched edit pairs had a passing order and a reversed order that failed buckling alone. We identify reversed orders by the complementary removal and addition bits within each window. Table~\ref{tab:learn} reports first-choice outcomes and the total candidate and eigenproblem counts until a route is found or the four intermediates are exhausted.
+
+\begin{table}[tb]\centering
+\caption{Frozen action rankings over qualifying two-exchange windows. Endpoint checks are common to each policy. The exact and screened columns count eigenproblems under the same ordering.}
+\label{tab:learn}
+\begin{tabular}{lrrrr}\toprule
+Ranking & First pass & Candidates & Exact & Screened\\ \midrule
+Elastic trial bound & 3 & 11 & 17 & 10 \\
+Immediate learning & 4 & 11 & 17 & 10 \\
+Fitted Q & 2 & 12 & 18 & 10 \\
+\bottomrule\end{tabular}
+\end{table}
+
+We also called the verification gate inside the existing fitted-Q beam search on 8 windows, including DS03. Both variants tested the same layouts in the same order and reached 6 local endpoints. Candidate eigenproblem counts were 58 with direct verification and 44 with the gate. The recorded wall times over these one-pass runs were 86.7 and 87.8 s, including basis preparation in the second run.

@@ -1,0 +1,2 @@
+case,target,method,quota,beam,steps,coarse_prefix,complete_coarse,trial_layouts,successful_layouts,static_candidate_solves,spectrum_candidate_solves,projection_factorizations,pruning_hits,elapsed,projection_seconds,soft_compliance_cap,buckling_floor
+BX05,s022020,repair_q,4,6,39,39,True,153,153,306,306,306,0,18.57881309998629,5.561382799962303,1.05,0.95

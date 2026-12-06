@@ -1,0 +1,5 @@
+holdout_geometry,train_n,validation_n,best_training_fixed
+BY01,105,42,fixed_0
+BY02,105,42,fixed_2
+BY03,105,42,fixed_2
+LM01,126,21,fixed_2

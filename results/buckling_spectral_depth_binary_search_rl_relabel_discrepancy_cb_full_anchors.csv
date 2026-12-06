@@ -1,0 +1,17 @@
+case,geometry,material,target,division,radius,steps,budget,anchor_passed,reused_layouts,newly_solved_layouts
+CB01_Shore70,CB01,Shore70,s200000,4,1,6,24,True,9,15
+CB01_Shore95,CB01,Shore95,s200000,4,1,6,24,True,6,8
+CB02_Shore70,CB02,Shore70,s200000,4,1,6,24,True,8,21
+CB02_Shore95,CB02,Shore95,s200000,4,1,6,24,True,5,8
+CB03_Shore70,CB03,Shore70,s200000,4,1,6,24,True,6,17
+CB03_Shore95,CB03,Shore95,s200000,4,1,6,24,True,6,8
+CB04_Shore70,CB04,Shore70,s200000,4,1,7,24,True,10,28
+CB04_Shore95,CB04,Shore95,s200000,4,1,7,24,True,5,12
+CB05_Shore70,CB05,Shore70,s200000,4,1,6,24,True,13,29
+CB05_Shore95,CB05,Shore95,s200000,4,1,6,24,True,6,7
+CB06_Shore70,CB06,Shore70,s200000,4,1,7,24,True,8,23
+CB06_Shore95,CB06,Shore95,s200000,4,1,7,24,True,5,10
+CB07_Shore70,CB07,Shore70,s200000,4,1,6,24,True,22,46
+CB07_Shore95,CB07,Shore95,s200000,4,1,6,24,True,5,8
+CB08_Shore70,CB08,Shore70,s200000,4,1,8,24,True,19,70
+CB08_Shore95,CB08,Shore95,s200000,4,1,8,24,True,7,14

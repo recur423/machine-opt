@@ -1,0 +1,4 @@
+name,edges,valid,target_examples,ds05_connected,ef06_connected,mean_bellman_target,mean_graph_target,original_layout_solves,extra_layout_solves
+original,8478,4249,84,False,False,0.17878147809001774,0.27238675834892423,shared archived measurements,0
+duplicate,16956,8498,168,False,False,0.17972423254289147,0.27238675834892423,shared archived measurements,0
+reflection,16956,8498,168,False,False,0.17854945350182796,0.27238675834892423,shared archived measurements,0

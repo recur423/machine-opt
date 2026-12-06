@@ -1,0 +1,131 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{0.32em}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.5em}
+
+\title{Exchange-order effects and Rayleigh--Ritz rejection in sequential two-material topology optimization}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Changing the distribution of stiff and compliant phases while preserving their volumes gives a discrete sequence of material layouts. If each intermediate layout must retain its load-bearing capacity, several orders of the same exchanges can have different admissibility. We formulate sequential reallocation with axial compliance, transverse compliance, and linear buckling constraints under two prescribed local softening scenarios. A matched two-exchange experiment reproduces the order effect at two mesh refinements. On the finer mesh, reversing the order changes the first intermediate worst-case buckling ratio from \(1.00154\) to \(0.94078\). The common endpoint has a ratio of \(0.95374\), above the \(0.95\) limit. We implement a Rayleigh--Ritz rejection test around a frozen fitted-Q policy. The test uses exact candidate prestress and prolongated reference modes, and invokes full eigenanalysis whenever projection fails to prove a violation. \input{output/pdf/buckling_abstract_results.tex}
+\end{abstract}
+
+\noindent\textbf{Keywords}\enspace Two-material topology optimization, linearized buckling, sequential reallocation, fitted Q iteration, reduced-order verification
+
+\section{Introduction}
+
+The terminal layout in a topology redesign determines the final elastic response. When redesign is posed as a sequence of discrete edits with load-bearing requirements at every intermediate state, the order of edits determines whether that layout can be reached by a particular route. This paper studies volume-preserving exchange paths between prescribed layouts of two perfectly bonded phases. It evaluates the effect of the exchange order independently of the terminal material distribution and studies the cost of enforcing a linear buckling threshold along the path.
+
+Sequential topology generation by reinforcement learning (RL) has been studied for compliance minimization \cite{brown} and for targeting effective elastic properties of composites \cite{gongora}. Hierarchical RL has also incorporated connectivity rules and action masking in structural topology generation \cite{hierarchical}. Intermediate structural performance is a central design criterion in temporal topology and assembly planning \cite{space,wang}. These precedents motivate evaluating the response at each accepted edit and maintaining equal material budgets throughout the sequence. The present setting combines two fixed phases, paired cell exchanges, a common prescribed endpoint, and an intermediate buckling constraint under prescribed material degradation.
+
+Reduced-order buckling analysis has been studied in continuous topology optimization through multilevel eigenmode approximation \cite{ferrari} and reanalysis-based projection \cite{dahlberg}. Our use of the projected spectrum is to prove violations within a fine-grid acceptance callback. The callback operates in the spirit of action shielding \cite{shield}, with a variational test and a finite-element fallback. This permits a direct comparison between the fitted-Q ranking, an immediate classifier, and a mechanics ranking under identical fine-grid criteria.
+
+\section{Mechanical and sequential model}
+
+\subsection{Layouts, softening, and structural metrics}
+
+The two-dimensional structures consist of parallel arms connected by a tie, with a clamped left boundary and end loading. The design lattice uses binary phase assignments \(x_e\in\{0,1\}\) on active cells, with \(x_e=1\) denoting the stiff phase. Each cell has equal area and thickness. The analysis uses perfectly bonded, isotropic, linear elastic phases in plane stress. The modeled constituent inputs are VeroWhite \((E=2085\,\mathrm{MPa},\,\nu=0.34)\), Shore70 \((E=5.02\,\mathrm{MPa},\,\nu=0.48)\), and Shore95 \((E=46.0\,\mathrm{MPa},\,\nu=0.44)\), based on reported material tests \cite{ubaid}. Prescribed softening scales the local soft-phase modulus in the lower or upper arm. We keep a case's loading and softening field fixed across its layouts and mesh divisions. Refinement subdivides each design cell into a \(d\times d\) array of bilinear quadrilateral analysis elements.
+
+For layout \(x\) and softening scenario \(m\), let \(K_m\) be the free-DOF stiffness, \(f_m\) the eccentric axial reference force, and \(q_m\) the transverse probe force. The compliance pair is \(C_m^{a}=f_m^\mathsf{T}K_m^{-1}f_m\) and \(C_m^{t}=q_m^\mathsf{T}K_m^{-1}q_m\). With \(G_m\) the signed compressive geometric stiffness computed from equilibrium under \(f_m\), let \(\lambda_m\) denote the smallest positive linear buckling factor. We normalize each response by its value on the case's initial layout, using the same \(d\) and \(m\). Acceptance requires
+\begin{equation}
+\max_m \frac{C_m^a(x)}{C_m^a(x_0)}\le 1.05,\qquad
+\max_m \frac{C_m^t(x)}{C_m^t(x_0)}\le 1.05,\qquad
+\min_m \frac{\lambda_m(x)}{\lambda_m(x_0)}\ge 0.95 .
+\label{eq:limits}
+\end{equation}
+Each sampled equilibrium and computed eigenpair is checked against relative residual tolerances of \(10^{-7}\) and \(10^{-6}\), respectively.
+
+\subsection{Exchange paths and frozen action rankings}
+
+For a prescribed target, a binary state \(s=(R,A)\) records which stiff cells have been removed and which soft cells have received the stiff phase. Each edit increases \(|R|\) and \(|A|\) by one. All paths to a given state have the same material layout and the same number of edits. Two independent edits with distinct removed and added cells can commute at the endpoint, while their intermediate layouts differ. Holding the start, endpoint, and pair assignments fixed isolates this order effect. Cross-pairing the removals and additions supplies two additional intermediate controls.
+
+The original policy uses tree-based fitted Q iteration \cite{ernst}. Features use geometry, material indicators, parent finite-element response, local strain energy, and elastic trial-displacement bounds. The stage reward combines a contribution for a passing child and a terminal bonus. Bellman targets use measured continuations and a discount of \(0.93\) over eight backups. Comparators use the same candidate generator and either the worst elastic trial bound or a supervised estimate of next-step admissibility. The pre-existing fitted-Q and immediate models are frozen before the new runs. Fine-grid verification follows ranking. The candidate gate can be called by the existing beam search while retaining its coarse checks, action ranking, and candidate budget.
+
+\subsection{Variational test for rejection}
+
+Assume \(K_m\) is symmetric positive definite on the free degrees of freedom and \(G_m\) is symmetric. Write the critical factor as the reciprocal of the largest generalized eigenvalue \(\mu_m>0\) of \(G_m v=\mu_m K_m v\). For a trial subspace \(V\) and a positive largest projected eigenvalue,
+\begin{equation}
+ \widehat\mu_m=\max_{0\ne v\in V}\frac{v^\mathsf{T}G_m v}{v^\mathsf{T}K_m v}
+ \ \le\ \mu_m,\qquad
+ \frac{\lambda_m}{\lambda_m(x_0)}
+ \ \le\ \frac{1}{\widehat\mu_m\lambda_m(x_0)} .
+\label{eq:ritz}
+\end{equation}
+Thus any scenario whose projected upper bound falls below \(0.95\) proves a violation of Eq.~\eqref{eq:limits}. The implementation subtracts \(2\times10^{-8}\) from the rejection threshold as a numerical buffer. A subspace without a positive projected eigenvalue yields no rejection. Every screen uses the candidate's fine-grid \(K_m\) and \(G_m\), with \(G_m\) evaluated at the candidate's fine-grid equilibrium. Coarse discretization contributes trial vectors through interpolation. Every candidate without a compliance or Ritz rejection is passed to full eigenanalysis, evaluated scenario by scenario until failure or acceptance. Equation~\eqref{eq:ritz} bounds the response on the chosen finite-element mesh.
+
+We take four reference eigenvectors on the \(2\times\) analysis grid, prolongate them to the finer mesh, and reuse them across candidates for the same geometry and load case. Two block applications of \(K_m^{-1}G_m\) provide nested enrichments, yielding spaces of dimension at most 4, 8, and 12. The factorization used for equilibrium also applies \(K_m^{-1}\). We check both scenarios at each enrichment level before adding another block. The bound uses a stiffness-orthogonalized basis and can be attached as an independent gate in the design loop.
+
+\section{Experiments and results}
+
+\subsection{Two routes with identical endpoints}
+
+We deduplicated four \(4\times\) project archives by case, target, and material layout. Of 4,879 noninitial layouts, 81 met both compliance thresholds and failed buckling. The archive includes targeted sampling near thresholds. A search of observed siblings found one common-start pair of disjoint edits with opposite pass labels. We formed its shared two-exchange endpoint by taking the union of removed and added cells. The two material edits and the common endpoint were then evaluated along with both cross-paired alternatives under both softening scenarios and at both \(4\times\) and \(8\times\) resolution.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{output/pdf/exchange_order_figure.pdf}
+\caption{Case DS03. The two orders conserve both phase volumes and connect identical endpoints. Outlines locate cells whose phases differ from the start. The intermediate state with B first violates the linear buckling limit on the \(8\times\) mesh. The shared endpoint belongs to the two-edit window within the larger reconfiguration problem.}
+\label{fig:ds03}
+\end{figure}
+
+\begin{table}[tb]
+\centering
+\caption{Equal-endpoint experiment. Axial and transverse ratios are the maxima across softening scenarios. Buckling ratios are the corresponding minima.}
+\label{tab:order}
+\begin{tabular}{lrrrr}
+\toprule
+Layout & Axial \(8\times\) & Transverse \(8\times\) & Buckling \(4\times\) & Buckling \(8\times\)\\
+\midrule
+Start            & 1.00000 & 1.00000 & 1.00000 & 1.00000\\
+A first          & 1.00507 & 0.99960 & 1.00203 & 1.00154\\
+B first          & 1.03892 & 1.01114 & 0.94084 & 0.94078\\
+Cross-pair 1     & 1.00819 & 1.00242 & 0.99643 & 0.99620\\
+Cross-pair 2     & 1.03196 & 1.00645 & 0.95743 & 0.95676\\
+Shared endpoint  & 1.03947 & 1.00880 & 0.95460 & 0.95374\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:order} and Fig.~\ref{fig:ds03} show that only B first violates the constraints. Under upper-arm softening, the second-to-first buckling factor ratio is \(1.334\) at B first and \(1.322\) at the shared endpoint on the \(8\times\) mesh. This particular order reversal is observed with a separated first eigenvalue.
+
+\subsection{Independent layout and sequence checks}
+
+The layout panel comprises all archived \(4\times\) buckling-only rejection layouts from the held-out BW and BX geometries, a passing match without replacement for each rejection, and the closest available compliance rejection on each geometry. Passing layouts are matched by exchange depth and bitmap distance. This deliberately failure-enriched panel measures detection conditional on the candidate composition. We recompute the \(8\times\) responses and record screening verdicts, search decisions, and full eigenproblem counts. We also compare frozen action rankings over two-edit windows from the same archives. Each window's entry and exit have passing \(4\times\) labels and bracket an archived buckling-only rejection. Its four intermediate layouts are determined by the endpoint bitmaps. Window success requires an \(8\times\) passing entry, intermediate, and exit.
+
+\input{output/pdf/buckling_main_results.tex}
+
+\subsection{Relation to full-route benchmarks}
+
+An earlier held-out \(8\times\) replay used two unseen CA geometries across paired materials and locality constraints. On seven reachable conditions, fitted Q, immediate learning, and an elastic-trial ordering each used 31 distinct intermediate queries in aggregate and reached the endpoints. On the earlier \(4\times\) leave-geometry-out study, the elastic ordering solved 15 of 15 reachable conditions within 16 queries each and fitted Q solved 13 of 15. Those full-route results set the scope of the learning claim. They use separate test problems and evaluate candidate counts independently of the projection procedure studied here.
+
+\section{Discussion and conclusions}
+
+A terminal topology can pass the structural constraints even when a particular order of the same material exchanges fails in an intermediate layout. The paired design demonstrates this mechanism under both mesh resolutions while controlling for the endpoint. The variational rejection test targets this type of failure and preserves the existing ranking and the fine-grid acceptance rule. The controlled numerical comparison distinguishes savings due to verification from improvements due to predicting continuation.
+
+The current evidence concerns two-dimensional, small-displacement models with prescribed material properties and softening scenarios. It has implications for the numerical planning of intermediate material layouts. Establishing a physical reconfiguration procedure would require specifying how each exchange is executed and obtaining evidence under that process's loading, imperfections, and interface behavior. The failure-enriched panel also leaves the prevalence of modal-only failures and the end-to-end speed benefit on prospectively chosen full routes open.
+
+\section*{Reproducibility}
+
+The project records normalized per-layout and per-scenario solutions, finite-element residuals, frozen cohort definitions, fitted model files, and candidate-level solver counts. The accompanying scripts reproduce the equal-endpoint audit, the matched held-out panel, the two-exchange window replay, and the live gate comparison. The implementation uses existing Q4 assembly, the existing reduced projection utility, and the frozen policy. 
+
+\begin{thebibliography}{10}
+\bibitem{brown} N. K. Brown, A. P. Garland, G. M. Fadel, and G. Li. Deep reinforcement learning for engineering design through topology optimization of elementally discretized design domains. \emph{Materials \& Design} 218, 110672 (2022). \href{https://doi.org/10.1016/j.matdes.2022.110672}{DOI}.
+\bibitem{gongora} A. E. Gongora et al. Designing composites with target effective Young's modulus using reinforcement learning. arXiv:2110.05260 (2021). \href{https://arxiv.org/abs/2110.05260}{Preprint}.
+\bibitem{hierarchical} K. Luo, X. He, and H. Jing. Generalized topology optimization through hierarchical reinforcement learning. \emph{Structures} 88, 111847 (2026). \href{https://doi.org/10.1016/j.istruc.2026.111847}{DOI}.
+\bibitem{space} W. Wang, D. Munro, C. C. L. Wang, F. van Keulen, and J. Wu. Space-time topology optimization for additive manufacturing. \emph{Structural and Multidisciplinary Optimization} 61, 1--18 (2020). \href{https://doi.org/10.1007/s00158-019-02420-6}{DOI}.
+\bibitem{wang} Z. Wang, F. Kennel-Maushart, Y. Huang, B. Thomaszewski, and S. Coros. A temporal coherent topology optimization approach for assembly planning of bespoke frame structures. \emph{ACM Transactions on Graphics} 42(4), 144 (2023). \href{https://doi.org/10.1145/3592102}{DOI}.
+\bibitem{ferrari} F. Ferrari and O. Sigmund. Towards solving large-scale topology optimization problems with buckling constraints at the cost of linear analyses. \emph{Computer Methods in Applied Mechanics and Engineering} 363, 112911 (2020). \href{https://doi.org/10.1016/j.cma.2020.112911}{DOI}.
+\bibitem{dahlberg} V. Dahlberg, A. Dalklint, M. Spicer, O. Amir, and M. Wallin. Efficient buckling constrained topology optimization using reduced order modeling. \emph{Structural and Multidisciplinary Optimization} 66, 161 (2023). \href{https://doi.org/10.1007/s00158-023-03616-7}{DOI}.
+\bibitem{shield} M. Alshiekh et al. Safe reinforcement learning via shielding. \emph{Proceedings of the AAAI Conference on Artificial Intelligence} 32, 2669--2678 (2018). \href{https://doi.org/10.1609/aaai.v32i1.11797}{DOI}.
+\bibitem{ubaid} J. Ubaid, B. L. Wardle, and S. Kumar. Strength and performance enhancement of multilayers by spatial tailoring of adherend compliance and morphology via multimaterial jetting additive manufacturing. \emph{Scientific Reports} 8, 13592 (2018), Supplementary Table S1. \href{https://doi.org/10.1038/s41598-018-31819-2}{DOI}.
+\bibitem{ernst} D. Ernst, P. Geurts, and L. Wehenkel. Tree-based batch mode reinforcement learning. \emph{Journal of Machine Learning Research} 6, 503--556 (2005). \href{https://www.jmlr.org/papers/v6/ernst05a.html}{Article}.
+\end{thebibliography}
+
+\end{document}

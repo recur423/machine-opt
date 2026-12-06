@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Exchange-order effects and Rayleigh–Ritz rejection in sequential two-material topology optimization</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    div.abstract {
+      margin: 2em 2em 2em 2em;
+      text-align: left;
+      font-size: 85%;
+    }
+    div.abstract-title {
+      font-weight: bold;
+      text-align: center;
+      padding: 0;
+      margin-bottom: 0.5em;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Exchange-order effects and Rayleigh–Ritz rejection in sequential two-material topology optimization</h1>
+<div class="abstract">
+<div class="abstract-title">Abstract</div>
+<p>Changing the distribution of stiff and compliant phases while preserving their volumes gives a discrete sequence of material layouts. If each intermediate layout must retain its load-bearing capacity, several orders of the same exchanges can have different admissibility. We formulate sequential reallocation with axial compliance, transverse compliance, and linear buckling constraints under two prescribed local softening scenarios. A matched two-exchange experiment reproduces the order effect at two mesh refinements. On the finer mesh, reversing the order changes the first intermediate worst-case buckling ratio from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.00154</mn><annotation encoding="application/x-tex">1.00154</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.94078</mn><annotation encoding="application/x-tex">0.94078</annotation></semantics></math>. The common endpoint has a ratio of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.95374</mn><annotation encoding="application/x-tex">0.95374</annotation></semantics></math>, above the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.95</mn><annotation encoding="application/x-tex">0.95</annotation></semantics></math> limit. We implement a Rayleigh–Ritz rejection test around a frozen fitted-Q policy. The test uses exact candidate prestress and prolongated reference modes, and invokes full eigenanalysis whenever projection fails to prove a violation. Across 37 held-out layouts enriched for failures, the procedure proved 17 of 18 buckling-only violations and reduced the number of candidate eigenproblems from 67 to 38, with identical acceptance decisions.</p>
+</div>
+</header>
+<p><strong>Keywords</strong>Two-material topology optimization, linearized buckling, sequential reallocation, fitted Q iteration, reduced-order verification</p>
+<h1 id="introduction">Introduction</h1>
+<p>The terminal layout in a topology redesign determines the final elastic response. When redesign is posed as a sequence of discrete edits with load-bearing requirements at every intermediate state, the order of edits determines whether that layout can be reached by a particular route. This paper studies volume-preserving exchange paths between prescribed layouts of two perfectly bonded phases. It evaluates the effect of the exchange order independently of the terminal material distribution and studies the cost of enforcing a linear buckling threshold along the path.</p>
+<p>Sequential topology generation by reinforcement learning (RL) has been studied for compliance minimization <span class="citation" data-cites="brown"></span> and for targeting effective elastic properties of composites <span class="citation" data-cites="gongora"></span>. Hierarchical RL has also incorporated connectivity rules and action masking in structural topology generation <span class="citation" data-cites="hierarchical"></span>. Intermediate structural performance is a central design criterion in temporal topology and assembly planning <span class="citation" data-cites="space wang"></span>. These precedents motivate evaluating the response at each accepted edit and maintaining equal material budgets throughout the sequence. The present setting combines two fixed phases, paired cell exchanges, a common prescribed endpoint, and an intermediate buckling constraint under prescribed material degradation.</p>
+<p>Reduced-order buckling analysis has been studied in continuous topology optimization through multilevel eigenmode approximation <span class="citation" data-cites="ferrari"></span> and reanalysis-based projection <span class="citation" data-cites="dahlberg"></span>. Our use of the projected spectrum is to prove violations within a fine-grid acceptance callback. The callback operates in the spirit of action shielding <span class="citation" data-cites="shield"></span>, with a variational test and a finite-element fallback. This permits a direct comparison between the fitted-Q ranking, an immediate classifier, and a mechanics ranking under identical fine-grid criteria.</p>
+<h1 id="mechanical-and-sequential-model">Mechanical and sequential model</h1>
+<h2 id="layouts-softening-and-structural-metrics">Layouts, softening, and structural metrics</h2>
+<p>The two-dimensional structures consist of parallel arms connected by a tie, with a clamped left boundary and end loading. The design lattice uses binary phase assignments <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>e</mi></msub><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">x_e\in\{0,1\}</annotation></semantics></math> on active cells, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>e</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x_e=1</annotation></semantics></math> denoting the stiff phase. Each cell has equal area and thickness. The analysis uses perfectly bonded, isotropic, linear elastic phases in plane stress. The modeled constituent inputs are VeroWhite <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo>=</mo><mn>2085</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">a</mi></mrow><mo>,</mo><mspace width="0.167em"></mspace><mi>ν</mi><mo>=</mo><mn>0.34</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(E=2085\,\mathrm{MPa},\,\nu=0.34)</annotation></semantics></math>, Shore70 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo>=</mo><mn>5.02</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">a</mi></mrow><mo>,</mo><mspace width="0.167em"></mspace><mi>ν</mi><mo>=</mo><mn>0.48</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(E=5.02\,\mathrm{MPa},\,\nu=0.48)</annotation></semantics></math>, and Shore95 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo>=</mo><mn>46.0</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">a</mi></mrow><mo>,</mo><mspace width="0.167em"></mspace><mi>ν</mi><mo>=</mo><mn>0.44</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(E=46.0\,\mathrm{MPa},\,\nu=0.44)</annotation></semantics></math>, based on reported material tests <span class="citation" data-cites="ubaid"></span>. Prescribed softening scales the local soft-phase modulus in the lower or upper arm. We keep a case’s loading and softening field fixed across its layouts and mesh divisions. Refinement subdivides each design cell into a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>×</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">d\times d</annotation></semantics></math> array of bilinear quadrilateral analysis elements.</p>
+<p>For layout <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> and softening scenario <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>, let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>m</mi></msub><annotation encoding="application/x-tex">K_m</annotation></semantics></math> be the free-DOF stiffness, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>m</mi></msub><annotation encoding="application/x-tex">f_m</annotation></semantics></math> the eccentric axial reference force, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mi>m</mi></msub><annotation encoding="application/x-tex">q_m</annotation></semantics></math> the transverse probe force. The compliance pair is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>C</mi><mi>m</mi><mi>a</mi></msubsup><mo>=</mo><msubsup><mi>f</mi><mi>m</mi><mi>𝖳</mi></msubsup><msubsup><mi>K</mi><mi>m</mi><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><msub><mi>f</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">C_m^{a}=f_m^\mathsf{T}K_m^{-1}f_m</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>C</mi><mi>m</mi><mi>t</mi></msubsup><mo>=</mo><msubsup><mi>q</mi><mi>m</mi><mi>𝖳</mi></msubsup><msubsup><mi>K</mi><mi>m</mi><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><msub><mi>q</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">C_m^{t}=q_m^\mathsf{T}K_m^{-1}q_m</annotation></semantics></math>. With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mi>m</mi></msub><annotation encoding="application/x-tex">G_m</annotation></semantics></math> the signed compressive geometric stiffness computed from equilibrium under <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>m</mi></msub><annotation encoding="application/x-tex">f_m</annotation></semantics></math>, let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>λ</mi><mi>m</mi></msub><annotation encoding="application/x-tex">\lambda_m</annotation></semantics></math> denote the smallest positive linear buckling factor. We normalize each response by its value on the case’s initial layout, using the same <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>. Acceptance requires <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi mathvariant="normal">max</mi><mi>m</mi></munder><mfrac><mrow><msubsup><mi>C</mi><mi>m</mi><mi>a</mi></msubsup><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><msubsup><mi>C</mi><mi>m</mi><mi>a</mi></msubsup><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mo>≤</mo><mn>1.05</mn><mo>,</mo><mspace width="2.0em"></mspace><munder><mi mathvariant="normal">max</mi><mi>m</mi></munder><mfrac><mrow><msubsup><mi>C</mi><mi>m</mi><mi>t</mi></msubsup><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><msubsup><mi>C</mi><mi>m</mi><mi>t</mi></msubsup><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mo>≤</mo><mn>1.05</mn><mo>,</mo><mspace width="2.0em"></mspace><munder><mi mathvariant="normal">min</mi><mi>m</mi></munder><mfrac><mrow><msub><mi>λ</mi><mi>m</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><msub><mi>λ</mi><mi>m</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mo>≥</mo><mn>0.95</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\begin{equation}
+\max_m \frac{C_m^a(x)}{C_m^a(x_0)}\le 1.05,\qquad
+\max_m \frac{C_m^t(x)}{C_m^t(x_0)}\le 1.05,\qquad
+\min_m \frac{\lambda_m(x)}{\lambda_m(x_0)}\ge 0.95 .
+\label{eq:limits}
+\end{equation}</annotation></semantics></math> Each sampled equilibrium and computed eigenpair is checked against relative residual tolerances of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>7</mn></mrow></msup><annotation encoding="application/x-tex">10^{-7}</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>6</mn></mrow></msup><annotation encoding="application/x-tex">10^{-6}</annotation></semantics></math>, respectively.</p>
+<h2 id="exchange-paths-and-frozen-action-rankings">Exchange paths and frozen action rankings</h2>
+<p>For a prescribed target, a binary state <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>R</mi><mo>,</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">s=(R,A)</annotation></semantics></math> records which stiff cells have been removed and which soft cells have received the stiff phase. Each edit increases <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>R</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">|R|</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>A</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">|A|</annotation></semantics></math> by one. All paths to a given state have the same material layout and the same number of edits. Two independent edits with distinct removed and added cells can commute at the endpoint, while their intermediate layouts differ. Holding the start, endpoint, and pair assignments fixed isolates this order effect. Cross-pairing the removals and additions supplies two additional intermediate controls.</p>
+<p>The original policy uses tree-based fitted Q iteration <span class="citation" data-cites="ernst"></span>. Features use geometry, material indicators, parent finite-element response, local strain energy, and elastic trial-displacement bounds. The stage reward combines a contribution for a passing child and a terminal bonus. Bellman targets use measured continuations and a discount of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.93</mn><annotation encoding="application/x-tex">0.93</annotation></semantics></math> over eight backups. Comparators use the same candidate generator and either the worst elastic trial bound or a supervised estimate of next-step admissibility. The pre-existing fitted-Q and immediate models are frozen before the new runs. Fine-grid verification follows ranking. The candidate gate can be called by the existing beam search while retaining its coarse checks, action ranking, and candidate budget.</p>
+<h2 id="variational-test-for-rejection">Variational test for rejection</h2>
+<p>Assume <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>m</mi></msub><annotation encoding="application/x-tex">K_m</annotation></semantics></math> is symmetric positive definite on the free degrees of freedom and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mi>m</mi></msub><annotation encoding="application/x-tex">G_m</annotation></semantics></math> is symmetric. Write the critical factor as the reciprocal of the largest generalized eigenvalue <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>μ</mi><mi>m</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\mu_m&gt;0</annotation></semantics></math> of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>m</mi></msub><mi>v</mi><mo>=</mo><msub><mi>μ</mi><mi>m</mi></msub><msub><mi>K</mi><mi>m</mi></msub><mi>v</mi></mrow><annotation encoding="application/x-tex">G_m v=\mu_m K_m v</annotation></semantics></math>. For a trial subspace <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math> and a positive largest projected eigenvalue, <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>μ</mi><mo accent="true">̂</mo></mover><mi>m</mi></msub><mo>=</mo><munder><mi mathvariant="normal">max</mi><mrow><mn>0</mn><mo>≠</mo><mi>v</mi><mo>∈</mo><mi>V</mi></mrow></munder><mfrac><mrow><msup><mi>v</mi><mi>𝖳</mi></msup><msub><mi>G</mi><mi>m</mi></msub><mi>v</mi></mrow><mrow><msup><mi>v</mi><mi>𝖳</mi></msup><msub><mi>K</mi><mi>m</mi></msub><mi>v</mi></mrow></mfrac><mspace width="0.222em"></mspace><mo>≤</mo><mspace width="0.222em"></mspace><msub><mi>μ</mi><mi>m</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><mfrac><msub><mi>λ</mi><mi>m</mi></msub><mrow><msub><mi>λ</mi><mi>m</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mspace width="0.222em"></mspace><mo>≤</mo><mspace width="0.222em"></mspace><mfrac><mn>1</mn><mrow><msub><mover><mi>μ</mi><mo accent="true">̂</mo></mover><mi>m</mi></msub><msub><mi>λ</mi><mi>m</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\begin{equation}
+ \widehat\mu_m=\max_{0\ne v\in V}\frac{v^\mathsf{T}G_m v}{v^\mathsf{T}K_m v}
+ \ \le\ \mu_m,\qquad
+ \frac{\lambda_m}{\lambda_m(x_0)}
+ \ \le\ \frac{1}{\widehat\mu_m\lambda_m(x_0)} .
+\label{eq:ritz}
+\end{equation}</annotation></semantics></math> Thus any scenario whose projected upper bound falls below <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.95</mn><annotation encoding="application/x-tex">0.95</annotation></semantics></math> proves a violation of Eq. <a href="#eq:limits" data-reference-type="eqref" data-reference="eq:limits">[eq:limits]</a>. The implementation subtracts <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2\times10^{-8}</annotation></semantics></math> from the rejection threshold as a numerical buffer. A subspace without a positive projected eigenvalue yields no rejection. Every screen uses the candidate’s fine-grid <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>m</mi></msub><annotation encoding="application/x-tex">K_m</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mi>m</mi></msub><annotation encoding="application/x-tex">G_m</annotation></semantics></math>, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mi>m</mi></msub><annotation encoding="application/x-tex">G_m</annotation></semantics></math> evaluated at the candidate’s fine-grid equilibrium. Coarse discretization contributes trial vectors through interpolation. Every candidate without a compliance or Ritz rejection is passed to full eigenanalysis, evaluated scenario by scenario until failure or acceptance. Equation <a href="#eq:ritz" data-reference-type="eqref" data-reference="eq:ritz">[eq:ritz]</a> bounds the response on the chosen finite-element mesh.</p>
+<p>We take four reference eigenvectors on the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">2\times</annotation></semantics></math> analysis grid, prolongate them to the finer mesh, and reuse them across candidates for the same geometry and load case. Two block applications of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>K</mi><mi>m</mi><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><msub><mi>G</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">K_m^{-1}G_m</annotation></semantics></math> provide nested enrichments, yielding spaces of dimension at most 4, 8, and 12. The factorization used for equilibrium also applies <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>K</mi><mi>m</mi><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><annotation encoding="application/x-tex">K_m^{-1}</annotation></semantics></math>. We check both scenarios at each enrichment level before adding another block. The bound uses a stiffness-orthogonalized basis and can be attached as an independent gate in the design loop.</p>
+<h1 id="experiments-and-results">Experiments and results</h1>
+<h2 id="two-routes-with-identical-endpoints">Two routes with identical endpoints</h2>
+<p>We deduplicated four <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">4\times</annotation></semantics></math> project archives by case, target, and material layout. Of 4,879 noninitial layouts, 81 met both compliance thresholds and failed buckling. The archive includes targeted sampling near thresholds. A search of observed siblings found one common-start pair of disjoint edits with opposite pass labels. We formed its shared two-exchange endpoint by taking the union of removed and added cells. The two material edits and the common endpoint were then evaluated along with both cross-paired alternatives under both softening scenarios and at both <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">4\times</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">8\times</annotation></semantics></math> resolution.</p>
+<figure id="fig:ds03" data-latex-placement="tb">
+<embed src="output/pdf/exchange_order_figure.pdf" />
+<figcaption>Case DS03. The two orders conserve both phase volumes and connect identical endpoints. Outlines locate cells whose phases differ from the start. The intermediate state with B first violates the linear buckling limit on the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">8\times</annotation></semantics></math> mesh. The shared endpoint belongs to the two-edit window within the larger reconfiguration problem.</figcaption>
+</figure>
+<div id="tab:order">
+<table>
+<caption>Equal-endpoint experiment. Axial and transverse ratios are the maxima across softening scenarios. Buckling ratios are the corresponding minima.</caption>
+<thead>
+<tr>
+<th style="text-align: left;">Layout</th>
+<th style="text-align: right;">Axial <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">8\times</annotation></semantics></math></th>
+<th style="text-align: right;">Transverse <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">8\times</annotation></semantics></math></th>
+<th style="text-align: right;">Buckling <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">4\times</annotation></semantics></math></th>
+<th style="text-align: right;">Buckling <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">8\times</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Start</td>
+<td style="text-align: right;">1.00000</td>
+<td style="text-align: right;">1.00000</td>
+<td style="text-align: right;">1.00000</td>
+<td style="text-align: right;">1.00000</td>
+</tr>
+<tr>
+<td style="text-align: left;">A first</td>
+<td style="text-align: right;">1.00507</td>
+<td style="text-align: right;">0.99960</td>
+<td style="text-align: right;">1.00203</td>
+<td style="text-align: right;">1.00154</td>
+</tr>
+<tr>
+<td style="text-align: left;">B first</td>
+<td style="text-align: right;">1.03892</td>
+<td style="text-align: right;">1.01114</td>
+<td style="text-align: right;">0.94084</td>
+<td style="text-align: right;">0.94078</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cross-pair 1</td>
+<td style="text-align: right;">1.00819</td>
+<td style="text-align: right;">1.00242</td>
+<td style="text-align: right;">0.99643</td>
+<td style="text-align: right;">0.99620</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cross-pair 2</td>
+<td style="text-align: right;">1.03196</td>
+<td style="text-align: right;">1.00645</td>
+<td style="text-align: right;">0.95743</td>
+<td style="text-align: right;">0.95676</td>
+</tr>
+<tr>
+<td style="text-align: left;">Shared endpoint</td>
+<td style="text-align: right;">1.03947</td>
+<td style="text-align: right;">1.00880</td>
+<td style="text-align: right;">0.95460</td>
+<td style="text-align: right;">0.95374</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Table <a href="#tab:order" data-reference-type="ref" data-reference="tab:order">1</a> and Fig. <a href="#fig:ds03" data-reference-type="ref" data-reference="fig:ds03">1</a> show that only B first violates the constraints. Under upper-arm softening, the second-to-first buckling factor ratio is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.334</mn><annotation encoding="application/x-tex">1.334</annotation></semantics></math> at B first and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.322</mn><annotation encoding="application/x-tex">1.322</annotation></semantics></math> at the shared endpoint on the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">8\times</annotation></semantics></math> mesh. This particular order reversal is observed with a separated first eigenvalue.</p>
+<h2 id="independent-layout-and-sequence-checks">Independent layout and sequence checks</h2>
+<p>The layout panel comprises all archived <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">4\times</annotation></semantics></math> buckling-only rejection layouts from the held-out BW and BX geometries, a passing match without replacement for each rejection, and the closest available compliance rejection on each geometry. Passing layouts are matched by exchange depth and bitmap distance. This deliberately failure-enriched panel measures detection conditional on the candidate composition. We recompute the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">8\times</annotation></semantics></math> responses and record screening verdicts, search decisions, and full eigenproblem counts. We also compare frozen action rankings over two-edit windows from the same archives. Each window’s entry and exit have passing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">4\times</annotation></semantics></math> labels and bracket an archived buckling-only rejection. Its four intermediate layouts are determined by the endpoint bitmaps. Window success requires an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">8\times</annotation></semantics></math> passing entry, intermediate, and exit.</p>
+<p>The 37 layouts span 4 geometries. On the finer grid, 18 passed, 18 failed only buckling, and 1 failed compliance. Table <a href="#tab:spectrum" data-reference-type="ref" data-reference="tab:spectrum">2</a> compares direct verification with the nested projection levels. The full candidate counts include the two softening scenarios separately.</p>
+<div id="tab:spectrum">
+<table>
+<caption>Matched layout verification on the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">8\times</annotation></semantics></math> mesh. Time is reconstructed from paired measurements of assembly, reference-basis setup, projection, and the exact solves still required.</caption>
+<thead>
+<tr>
+<th style="text-align: left;">Verification</th>
+<th style="text-align: right;">Ritz rejections</th>
+<th style="text-align: right;">Exact candidate solves</th>
+<th style="text-align: right;">Time (s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Direct</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">67</td>
+<td style="text-align: right;">103.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">Reference modes</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">67</td>
+<td style="text-align: right;">107.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">One enrichment</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">62</td>
+<td style="text-align: right;">114.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">Two enrichments</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">106.7</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>With two enrichments the eigenproblem count fell by 43.3%. The reconstructed cost was 106.7 s, 3.4% higher than direct verification on this panel. The comparison includes the 1.33 s reference-basis preparation and uses the same assembled candidate matrices and the same early-exit rule for the direct fallback. It measures a specific candidate mixture using recorded operation times.</p>
+<p>From 7 archived two-edit windows, 6 met the entry requirements and had a fully tested four-layout intermediate set. In 5 windows at least one intermediate passed. 5 windows had both a passing intermediate and an intermediate that failed buckling alone. Table <a href="#tab:learn" data-reference-type="ref" data-reference="tab:learn">3</a> reports first-choice outcomes and the total candidate and eigenproblem counts until a route is found or the four intermediates are exhausted.</p>
+<div id="tab:learn">
+<table>
+<caption>Frozen action rankings over qualifying two-exchange windows. Endpoint checks are common to each policy. The exact and screened columns count eigenproblems under the same ordering.</caption>
+<thead>
+<tr>
+<th style="text-align: left;">Ranking</th>
+<th style="text-align: right;">First pass</th>
+<th style="text-align: right;">Candidates</th>
+<th style="text-align: right;">Exact</th>
+<th style="text-align: right;">Screened</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Elastic trial bound</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td style="text-align: left;">Immediate learning</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td style="text-align: left;">Fitted Q</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">10</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="relation-to-full-route-benchmarks">Relation to full-route benchmarks</h2>
+<p>An earlier held-out <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">8\times</annotation></semantics></math> replay used two unseen CA geometries across paired materials and locality constraints. On seven reachable conditions, fitted Q, immediate learning, and an elastic-trial ordering each used 31 distinct intermediate queries in aggregate and reached the endpoints. On the earlier <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">4\times</annotation></semantics></math> leave-geometry-out study, the elastic ordering solved 15 of 15 reachable conditions within 16 queries each and fitted Q solved 13 of 15. Those full-route results set the scope of the learning claim. They use separate test problems and evaluate candidate counts independently of the projection procedure studied here.</p>
+<h1 id="discussion-and-conclusions">Discussion and conclusions</h1>
+<p>A terminal topology can pass the structural constraints even when a particular order of the same material exchanges fails in an intermediate layout. The paired design demonstrates this mechanism under both mesh resolutions while controlling for the endpoint. The variational rejection test targets this type of failure and preserves the existing ranking and the fine-grid acceptance rule. The controlled numerical comparison distinguishes savings due to verification from improvements due to predicting continuation.</p>
+<p>The current evidence concerns two-dimensional, small-displacement models with prescribed material properties and softening scenarios. It has implications for the numerical planning of intermediate material layouts. Establishing a physical reconfiguration procedure would require specifying how each exchange is executed and obtaining evidence under that process’s loading, imperfections, and interface behavior. The failure-enriched panel also leaves the prevalence of modal-only failures and the end-to-end speed benefit on prospectively chosen full routes open.</p>
+<h1 class="unnumbered" id="reproducibility">Reproducibility</h1>
+<p>The project records normalized per-layout and per-scenario solutions, finite-element residuals, frozen cohort definitions, fitted model files, and candidate-level solver counts. The accompanying scripts reproduce the equal-endpoint audit, the matched held-out panel, the two-exchange window replay, and the live gate comparison. The implementation uses existing Q4 assembly, the existing reduced projection utility, and the frozen policy.</p>
+<div class="thebibliography">
+<p><span>10</span> N. K. Brown, A. P. Garland, G. M. Fadel, and G. Li. Deep reinforcement learning for engineering design through topology optimization of elementally discretized design domains. <em>Materials &amp; Design</em> 218, 110672 (2022). <a href="https://doi.org/10.1016/j.matdes.2022.110672">DOI</a>. A. E. Gongora et al. Designing composites with target effective Young’s modulus using reinforcement learning. arXiv:2110.05260 (2021). <a href="https://arxiv.org/abs/2110.05260">Preprint</a>. Generalized topology optimization through hierarchical reinforcement learning. <em>Structures</em>, 111847 (2026). <a href="https://doi.org/10.1016/j.istruc.2026.111847">DOI</a>. W. Wang, D. Munro, C. C. L. Wang, F. van Keulen, and J. Wu. Space-time topology optimization for additive manufacturing. <em>Structural and Multidisciplinary Optimization</em> 61, 1–18 (2020). <a href="https://doi.org/10.1007/s00158-019-02420-6">DOI</a>. Z. Wang, F. Kennel-Maushart, Y. Huang, B. Thomaszewski, and S. Coros. A temporal coherent topology optimization approach for assembly planning of bespoke frame structures. <em>ACM Transactions on Graphics</em> 42(4), 144 (2023). <a href="https://doi.org/10.1145/3592102">DOI</a>. F. Ferrari and O. Sigmund. Towards solving large-scale topology optimization problems with buckling constraints at the cost of linear analyses. <em>Computer Methods in Applied Mechanics and Engineering</em> 363, 112911 (2020). <a href="https://doi.org/10.1016/j.cma.2020.112911">DOI</a>. V. Dahlberg, A. Dalklint, M. Spicer, O. Amir, and M. Wallin. Efficient buckling constrained topology optimization using reduced order modeling. <em>Structural and Multidisciplinary Optimization</em> 66, 161 (2023). <a href="https://doi.org/10.1007/s00158-023-03616-7">DOI</a>. M. Alshiekh et al. Safe reinforcement learning via shielding. <em>Proceedings of the AAAI Conference on Artificial Intelligence</em> 32, 2669–2678 (2018). <a href="https://doi.org/10.1609/aaai.v32i1.11797">DOI</a>. J. Ubaid, B. L. Wardle, and S. Kumar. Strength and performance enhancement of multilayers by spatial tailoring of adherend compliance and morphology via multimaterial jetting additive manufacturing. <em>Scientific Reports</em> 8, 13592 (2018), Supplementary Table S1. <a href="https://doi.org/10.1038/s41598-018-31819-2">DOI</a>. D. Ernst, P. Geurts, and L. Wehenkel. Tree-based batch mode reinforcement learning. <em>Journal of Machine Learning Research</em> 6, 503–556 (2005). <a href="https://www.jmlr.org/papers/v6/ernst05a.html">Article</a>.</p>
+</div>
+</body>
+</html>

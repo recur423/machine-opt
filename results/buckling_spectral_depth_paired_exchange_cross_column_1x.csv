@@ -1,0 +1,6 @@
+case,source,target,completed,total,reached,checked,certified_pruning_instances
+EF04,s002000,s112000,False,20,3,186,0
+LM03,s000000,s000220,False,20,5,266,48
+LM01,s000000,s020000,True,8,8,270,0
+LM05,s000020,s220020,True,24,24,1424,0
+LM07,s000001,s000221,False,28,8,536,0

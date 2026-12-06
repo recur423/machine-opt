@@ -1,0 +1,2 @@
+case,target,division,seconds,new_layouts,radius,found,complete_search,meeting_depth,root_depth,goal_depth,root_frontier,goal_frontier,checked_states,rounds
+BY03_Shore70,s200000,8,607.6250889000075,588,1,False,True,-1,6,6,0,56,1402,8

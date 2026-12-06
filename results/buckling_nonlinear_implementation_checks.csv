@@ -1,0 +1,7 @@
+control,measured,limit
+linear_tangent,6.115341563090673e-16,1e-12
+rigid_rotation_force,1.3581362204974404e-14,5e-12
+directional_tangent_0.0,1.2056636930678195e-10,2e-07
+directional_energy_0.0,4.6936273401126895e-09,2e-06
+directional_tangent_0.004,1.1221000262036079e-10,2e-07
+directional_energy_0.004,8.89089564418447e-10,2e-06

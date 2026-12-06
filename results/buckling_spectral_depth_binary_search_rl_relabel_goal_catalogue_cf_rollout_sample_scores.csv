@@ -1,0 +1,13 @@
+case,geometry,material,scenario,bias,division,query_budget,endpoint_floor,portfolio,policy,candidates,qualified_targets,verified_routes,verified_targets,max_pairwise_difference,exact_queries,first_solution_queries,coarse_terminal_screen,coarse_rollout_queries,selector,traversal,probe_policy
+CF01_Shore70,CF01,Shore70,lower_clamp,0.14,4,24,1.0,coarse_rollout,original_q,s200000|s100000|s000002,3,1,s000002,0,24,22.0,12,29,coarse_rollout,widen,energy
+CF01_Shore70,CF01,Shore70,lower_clamp,0.14,4,24,1.0,coarse_rollout,original_q,s000002|s000200|s200000,2,1,s000002,0,22,8.0,12,27,coarse_rollout,widen,original_q
+CF01_Shore95,CF01,Shore95,lower_clamp,0.14,4,24,1.0,coarse_rollout,original_q,s200000|s100000|s020000,3,2,s200000|s020000,32,24,8.0,12,57,coarse_rollout,widen,energy
+CF01_Shore95,CF01,Shore95,lower_clamp,0.14,4,24,1.0,coarse_rollout,original_q,s200000|s020000|s000200,2,2,s200000|s020000,32,17,8.0,12,56,coarse_rollout,widen,original_q
+CF03_Shore70,CF03,Shore70,lower_clamp,0.14,4,24,1.0,coarse_rollout,original_q,s200000|s100000|s020000,3,0,,0,24,,12,8,coarse_rollout,widen,energy
+CF03_Shore70,CF03,Shore70,lower_clamp,0.14,4,24,1.0,coarse_rollout,original_q,s200000|s100000|s020000,3,0,,0,24,,12,20,coarse_rollout,widen,original_q
+CF03_Shore70,CF03,Shore70,upper_clamp,-0.16,4,24,1.0,coarse_rollout,original_q,s200000|s000020|s000001,1,1,s200000,0,13,11.0,12,16,coarse_rollout,widen,energy
+CF03_Shore70,CF03,Shore70,upper_clamp,-0.16,4,24,1.0,coarse_rollout,original_q,s200000|s000020|s000001,1,1,s200000,0,13,11.0,12,21,coarse_rollout,widen,original_q
+CF03_Shore95,CF03,Shore95,lower_clamp,0.14,4,24,1.0,coarse_rollout,original_q,s020000|s200000|s100000,3,2,s020000|s200000,44,24,11.0,12,17,coarse_rollout,widen,energy
+CF03_Shore95,CF03,Shore95,lower_clamp,0.14,4,24,1.0,coarse_rollout,original_q,s200000|s000020|s020000,3,1,s200000,0,24,11.0,12,47,coarse_rollout,widen,original_q
+CF03_Shore95,CF03,Shore95,upper_clamp,-0.16,4,24,1.0,coarse_rollout,original_q,s020000|s000020|s200000,3,1,s000020,0,24,18.0,12,38,coarse_rollout,widen,energy
+CF03_Shore95,CF03,Shore95,upper_clamp,-0.16,4,24,1.0,coarse_rollout,original_q,s000020|s200000|s000200,3,2,s000020|s200000,44,24,11.0,12,38,coarse_rollout,widen,original_q

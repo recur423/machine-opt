@@ -1,0 +1,5 @@
+case,target,method,quota,beam,steps,coarse_prefix,complete_coarse,trial_layouts,successful_layouts,static_candidate_solves,spectrum_candidate_solves,projection_factorizations,pruning_hits,elapsed,projection_seconds,soft_compliance_cap,buckling_floor,prefix_method,continuation,split_step,verified_prefix,progress_4x,complete_4x,gain_4x
+BV03_Shore70,s220100,immediate__immediate,12,6,51,51,True,454,397,908,794,434,565,46.20605159999104,8.665649999951711,1.05,0.95,immediate,immediate,12,24,0.47058823529411764,False,0.009726660175643609
+BV03_Shore70,s220100,immediate__fitted_q,12,6,51,24,False,156,134,312,268,138,14,15.622687600000063,2.8237027000432136,1.05,0.95,immediate,fitted_q,12,22,0.43137254901960786,False,-0.00985322154942836
+BV03_Shore70,s220100,fitted_q__immediate,12,6,51,25,False,168,136,336,272,156,0,16.91706819999672,3.187972500047181,1.05,0.95,fitted_q,immediate,12,25,0.49019607843137253,False,0.017765989860721643
+BV03_Shore70,s220100,fitted_q__fitted_q,12,6,51,24,False,156,124,312,248,132,553,14.14242460000969,2.596009800035972,1.05,0.95,fitted_q,fitted_q,12,20,0.39215686274509803,False,-0.007688294896143977

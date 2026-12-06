@@ -1,0 +1,2 @@
+case,target,method,quota,beam,steps,coarse_prefix,complete_coarse,trial_layouts,successful_layouts,static_candidate_solves,spectrum_candidate_solves,projection_factorizations,pruning_hits,elapsed,projection_seconds,soft_compliance_cap,buckling_floor
+BW06,s220100,energy_margin,12,6,48,48,True,565,562,1130,1124,566,51,60.877034300006926,11.613481900130864,1.05,0.95

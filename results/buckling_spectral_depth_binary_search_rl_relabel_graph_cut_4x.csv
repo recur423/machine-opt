@@ -1,0 +1,4 @@
+case,target,steps,known_vertices,known_edges,cut_observed_4x,observed_support_blocked,tested,extra_exact
+DS05,s000211,33,194,290,1,True,1,0
+DS06,s200220,36,212,312,1,True,1,1
+EF06,s220100,36,212,308,1,True,1,0

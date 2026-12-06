@@ -1,0 +1,4 @@
+case,target,method,quota,beam,steps,coarse_prefix,complete_coarse,trial_layouts,successful_layouts,static_candidate_solves,spectrum_candidate_solves,projection_factorizations,pruning_hits,elapsed,projection_seconds,soft_compliance_cap,buckling_floor,guard_calls,guard_rejected,guard_elapsed,guard_precompute,verified_prefix,progress_4x,complete_4x,gain_4x
+BV03_Shore95,s220100,energy_margin,12,6,51,8,False,108,80,216,216,94,0,18.85581999999704,2.025676100020064,1.05,0.95,28,28,9.189385099991341,0.5572258000029251,8,0.1568627450980392,False,0.09495577085548002
+BV03_Shore95,s220100,immediate,12,6,51,51,True,599,599,1198,1198,602,0,71.51617629999237,12.618274300257326,1.05,0.95,20,0,7.545166900003096,0.5611290000088047,51,1.0,True,0.13558876710813683
+BV03_Shore95,s220100,fitted_q,12,6,51,51,True,600,584,1200,1200,594,0,88.65171109999937,12.350232000026153,1.05,0.95,69,16,25.659210099998745,0.6527643000008538,51,1.0,True,0.13558876710813683

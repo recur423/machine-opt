@@ -1,0 +1,9 @@
+case,geometry,material,hard_modulus,soft_modulus
+BV01_Shore70,BV01,Shore70,2085.0,5.02
+BV01_Shore95,BV01,Shore95,2085.0,46.0
+BV02_Shore70,BV02,Shore70,2085.0,5.02
+BV02_Shore95,BV02,Shore95,2085.0,46.0
+BV03_Shore70,BV03,Shore70,2085.0,5.02
+BV03_Shore95,BV03,Shore95,2085.0,46.0
+BV04_Shore70,BV04,Shore70,2085.0,5.02
+BV04_Shore95,BV04,Shore95,2085.0,46.0

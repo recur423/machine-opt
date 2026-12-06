@@ -1,0 +1,4 @@
+radius,reachable_tested,examined_in_radius,certified_flex_exclusions,max_reachable_before_terminal,found,exhausted,case,target,new_exact_4x
+0,4,27,0,2,False,True,LM01,s020000,27
+1,9,149,0,2,False,True,LM01,s020000,122
+2,104,137,0,7,True,False,LM01,s020000,131

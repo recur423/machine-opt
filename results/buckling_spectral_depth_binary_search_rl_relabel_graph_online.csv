@@ -1,0 +1,10 @@
+case,target,policy,steps,verified_steps,complete,coarse_checks,fine_checks,gain,prefix_steps,recorded_cut_step,crossed_cut,prefix_new_4x
+DS05,s000211,energy,33,33,True,187,49,0.7100770096852385,16,19,True,16
+DS05,s000211,relabel_immediate,33,33,True,187,49,0.7100770096852385,16,19,True,16
+DS05,s000211,relabel_q,33,33,True,187,49,0.7100770096852385,16,19,True,16
+DS06,s200220,energy,36,13,False,36,8,-0.03307831517804849,11,14,False,11
+DS06,s200220,relabel_immediate,36,12,False,24,6,-0.028096037557622466,11,14,False,11
+DS06,s200220,relabel_q,36,12,False,24,6,-0.028096037557622466,11,14,False,11
+EF06,s220100,energy,36,36,True,199,52,0.13452347857794877,18,21,True,18
+EF06,s220100,relabel_immediate,36,28,False,132,33,0.12739932659573294,18,21,True,18
+EF06,s220100,relabel_q,36,36,True,199,52,0.13452347857794877,18,21,True,18

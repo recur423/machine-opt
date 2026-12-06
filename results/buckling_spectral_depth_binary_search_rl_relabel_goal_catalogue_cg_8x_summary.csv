@@ -1,0 +1,6 @@
+case,scenario,target,verified_8x,steps,max_axial,max_lateral,min_buckling,final_buckling,audit_role
+CG02_Shore70,lower_clamp,s000020,True,8,1.0,1.027177821092039,1.0,1.055844666292245,fixed
+CG02_Shore70,lower_clamp,s002000,True,8,1.0,1.009666455434306,1.0,1.0189333658984,fixed
+CG03_Shore95,upper_clamp,s002000,True,10,1.0035864951937967,1.0010667544650116,1.0,1.0019896070061507,fixed
+CG03_Shore95,upper_clamp,s200000,True,10,1.0,1.0,0.9989028867973907,1.0203094192986717,fixed
+CG02_Shore70,upper_clamp,s002000,True,8,1.0,1.0194754605440015,1.0,1.010864723366435,first_added_case

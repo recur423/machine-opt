@@ -1,0 +1,202 @@
+{
+  "budget": 6,
+  "modes": [
+    "one-step-regression",
+    "pairwise-one-step",
+    "pairwise-signed-one-step",
+    "pairwise-multistep",
+    "shortlisted-multistep-regression",
+    "finite-variation"
+  ],
+  "training_geometries": "original redesign training set",
+  "starts": {
+    "replay": [
+      [
+        24,
+        null
+      ],
+      [
+        50,
+        146
+      ]
+    ],
+    "fresh": [
+      [
+        27,
+        321
+      ],
+      [
+        54,
+        629
+      ]
+    ]
+  },
+  "moderate_sample_source": "Ubaid et al. Table S1",
+  "fresh_shapes": {
+    "cantilever": [
+      24,
+      14
+    ],
+    "mbb": [
+      24,
+      14
+    ],
+    "bracket": [
+      24,
+      18
+    ],
+    "threepoint": [
+      24,
+      12
+    ]
+  },
+  "fresh_boundaries": {
+    "cantilever": [
+      [
+        0.344,
+        -0.155
+      ],
+      [
+        0.672,
+        0.18
+      ]
+    ],
+    "mbb": [
+      [
+        0.151,
+        -0.065
+      ],
+      [
+        0.307,
+        0.114
+      ]
+    ],
+    "bracket": [
+      [
+        0.615,
+        0.16
+      ],
+      [
+        0.887,
+        -0.155
+      ]
+    ],
+    "threepoint": [
+      [
+        0.426,
+        0.0
+      ],
+      [
+        0.584,
+        0.0
+      ]
+    ]
+  },
+  "fresh_materials": {
+    "VeroWhite–Shore95": [
+      [
+        2085.0,
+        0.34
+      ],
+      [
+        46.0,
+        0.44
+      ]
+    ],
+    "VeroWhite–TangoPlus": [
+      [
+        2085.0,
+        0.34
+      ],
+      [
+        0.63,
+        0.495
+      ]
+    ],
+    "VeroWhite–Shore70": [
+      [
+        2085.0,
+        0.34
+      ],
+      [
+        5.02,
+        0.48
+      ]
+    ]
+  },
+  "replay_boundaries": {
+    "cantilever": [
+      [
+        0.31,
+        0.23
+      ],
+      [
+        0.72,
+        -0.19
+      ]
+    ],
+    "mbb": [
+      [
+        0.135,
+        0.19
+      ],
+      [
+        0.255,
+        -0.22
+      ]
+    ],
+    "bracket": [
+      [
+        0.68,
+        0.22
+      ],
+      [
+        0.84,
+        -0.19
+      ]
+    ],
+    "threepoint": [
+      [
+        0.46,
+        0.0
+      ],
+      [
+        0.57,
+        0.0
+      ]
+    ]
+  },
+  "replay_materials": {
+    "VeroWhite–Shore95": [
+      [
+        2085.0,
+        0.34
+      ],
+      [
+        46.0,
+        0.44
+      ]
+    ],
+    "VeroWhite–TangoPlus": [
+      [
+        2085.0,
+        0.34
+      ],
+      [
+        0.63,
+        0.495
+      ]
+    ],
+    "VeroWhite–Shore85": [
+      [
+        2085.0,
+        0.34
+      ],
+      [
+        7.9,
+        0.471
+      ]
+    ]
+  },
+  "primary": "fresh, pairwise-multistep minus pairwise-one-step, grouped by family/load/material"
+}

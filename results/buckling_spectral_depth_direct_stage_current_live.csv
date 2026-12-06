@@ -1,0 +1,7 @@
+case,policy,attempts,rejections,fine_static_h,fine_spectra_h,cheap_candidate_solutions,final,gain
+KD02,coarse_path,3,1,6,4,0,s000022,-0.045488366998086005
+KD02,fitted_q,3,1,6,4,0,s000022,-0.045488366998086005
+KD02,rollout,3,0,6,6,0,s022020,-0.006464306001106257
+KD07,coarse_path,3,1,6,4,0,s000022,0.6098285792103784
+KD07,fitted_q,3,0,6,6,0,s000222,0.9902098362227167
+KD07,rollout,3,1,6,4,0,s000120,0.24057997910643625

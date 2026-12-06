@@ -1,0 +1,2 @@
+case,target,method,quota,beam,steps,coarse_prefix,complete_coarse,trial_layouts,successful_layouts,static_candidate_solves,spectrum_candidate_solves,projection_factorizations,pruning_hits,elapsed,projection_seconds,soft_compliance_cap,buckling_floor,geometry,material
+BV01_Shore70,s122000,energy_margin,12,6,42,42,True,493,493,986,986,494,0,38.12708310000016,7.58015279994288,1.05,0.95,BV01,Shore70

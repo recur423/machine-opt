@@ -1,0 +1,2 @@
+case,target,seconds,radius,found,complete_search,reached_states,max_depth,candidate_edges,geometrically_pruned_edges,checked_states,new_bound,new_complete
+BY02_Shore70,s002000,29.709887500008335,0,True,False,8,7,28,0,7,0,7

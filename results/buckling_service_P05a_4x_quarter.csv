@@ -1,0 +1,2 @@
+case,state,step_scale,service_load,governing,status,steps,load_lower,load_upper,final_lateral,final_tail,final_max_strain,max_residual,min_det
+P05a,s220000,0.0175,0.003260937183568503,lateral_over_height,service_event,15,0.0032525345505521135,0.003417066535118425,0.07249566184241,0.009860636042896194,0.03626699705958125,9.403260243091661e-09,0.9907262971334456

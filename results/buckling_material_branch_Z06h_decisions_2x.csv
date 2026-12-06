@@ -1,0 +1,7 @@
+case,geometry,group,material,policy,state,gain,eligible,c_ratio,young,ratio_projected,ratio_face
+Z06h,Z06,single,h,mechanics,s000000,0.0,True,1.0,27.5,1.0,1.0
+Z06h,Z06,single,h,more_return,s000000,0.0,True,1.0,27.5,1.0,1.0
+Z06h,Z06,single,h,perturbed_mechanics,s000000,0.0,True,1.0,27.5,1.0,1.0
+Z06h,Z06,single,h,previous_return,s000000,0.0,True,1.0,27.5,1.0,1.0
+Z06h,Z06,single,h,probe_immediate,s200002,0.07864355492382757,True,0.9824916216075373,27.5,1.0786435549238276,1.1640311301879267
+Z06h,Z06,single,h,probe_return,s000000,0.0,True,1.0,27.5,1.0,1.0

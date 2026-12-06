@@ -1,0 +1,3 @@
+case,target,method,quota,beam,steps,coarse_prefix,complete_coarse,trial_layouts,successful_layouts,static_candidate_solves,spectrum_candidate_solves,projection_factorizations,pruning_hits,elapsed,projection_seconds,soft_compliance_cap,buckling_floor,verified_prefix,progress_4x,complete_4x,gain_4x
+BV03_Shore70,s220100,relabel_immediate,12,6,51,23,False,288,257,576,514,268,19,34.13654409999435,6.569205500054522,1.05,0.95,21,0.4117647058823529,False,-0.003261183282612712
+BV03_Shore70,s220100,relabel_q,12,6,51,23,False,288,254,576,508,270,222,31.91190830001142,6.20807860000059,1.05,0.95,20,0.39215686274509803,False,-0.01853102108436655

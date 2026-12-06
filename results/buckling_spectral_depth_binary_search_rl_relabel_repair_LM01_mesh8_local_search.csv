@@ -1,0 +1,7 @@
+case,target,radius,left,right,window_steps,passed,new_mesh8_calls
+LM01,s020000,2,2,4,2,False,3
+LM01,s020000,2,1,4,3,False,8
+LM01,s020000,2,2,5,3,False,13
+LM01,s020000,2,0,4,4,False,24
+LM01,s020000,2,1,5,4,False,24
+LM01,s020000,2,2,6,4,False,24

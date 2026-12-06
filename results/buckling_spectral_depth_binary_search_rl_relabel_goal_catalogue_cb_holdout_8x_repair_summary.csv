@@ -1,0 +1,4 @@
+case,scenario,target,policy,repaired,budget_exhausted,queries
+CB02_Shore70,joint,s000020,energy,True,False,5
+CB02_Shore70,joint,s000020,original_immediate,True,False,6
+CB02_Shore70,joint,s000020,original_q,True,False,11

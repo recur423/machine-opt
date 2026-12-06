@@ -1,0 +1,2 @@
+case,split,material,division,length,link_x,link_width,load_bias,hard_cells,state,depth,reserve_lower,reserve_x_lower,reserve_x_upper,mode1,mode2,compliance,critical_ratio,compliance_ratio,spanning_arms,spanning_cells,mode1_upper_share,mode2_upper_share,force_residual,eigen_residual,scenario
+Q05,external,Shore95,8,42,0.2857142857142857,4,-0.042,230,s000000,0,0.31,0.72,0.44,0.005505744270739883,0.01179567516588757,13.868315298801903,1.0,1.0,2,218,0.014959867324020095,0.9859910921104605,3.7965539712489285e-12,2.327311861412702e-09,1

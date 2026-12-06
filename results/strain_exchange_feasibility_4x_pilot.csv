@@ -1,0 +1,5 @@
+family,material,warm,coarse_disagreements,coarse_false_safe,near_cap,actions,improves_but_violates,additional_hotspot_moves,chosen_hotspot,both_steps_feasible,best_first_s,best_second_s,delayed_feasibility,unconstrained_end_s,oracle_vs_true_greedy_pp
+cantilever,VeroWhite–Shore70,31,3,3,23,28,0,12,False,False,1.0001870182218802,0.201350853392078,True,0.2029063171690056,0.20684166719155128
+mbb,VeroWhite–Shore70,31,0,0,0,33,0,10,False,False,2.064244342739673,1.015187627840076,False,1.0164634669893684,0.0
+bracket,VeroWhite–Shore70,31,0,0,15,28,0,12,False,True,0.9989927796274796,0.1440496819032619,False,0.8418790293359029,62.30384558792832
+threepoint,VeroWhite–Shore70,31,1,0,20,27,0,12,False,False,1.0089883191212212,0.2267269416317063,True,0.1969127678614519,74.98078512167253

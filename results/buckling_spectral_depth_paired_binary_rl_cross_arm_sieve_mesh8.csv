@@ -1,0 +1,2 @@
+case,target,method,category,steps,verified_steps_8x,complete_8x,min_buckling_8x,max_axial_8x,max_lateral_8x,target_gain_8x
+BV03_Shore95,s220100,fitted_q,sieve_rescue,51,51,True,1.0,1.044689477875154,1.0,0.13282459088455023

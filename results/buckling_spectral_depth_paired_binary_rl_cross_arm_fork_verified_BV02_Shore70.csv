@@ -1,0 +1,5 @@
+case,target,method,quota,beam,steps,coarse_prefix,complete_coarse,trial_layouts,successful_layouts,static_candidate_solves,spectrum_candidate_solves,projection_factorizations,pruning_hits,elapsed,projection_seconds,soft_compliance_cap,buckling_floor,prefix_method,continuation,split_step,verified_prefix,progress_4x,complete_4x,gain_4x
+BV02_Shore70,s200220,immediate__immediate,12,6,48,18,False,84,61,168,122,66,221,7.373502100002952,1.3355105000373442,1.05,0.95,immediate,immediate,12,17,0.3541666666666667,False,0.03690145612353235
+BV02_Shore70,s200220,immediate__fitted_q,12,6,48,48,True,419,379,838,758,408,92,40.196602500000154,7.614702499806299,1.05,0.95,immediate,fitted_q,12,16,0.3333333333333333,False,0.02830560984825725
+BV02_Shore70,s200220,fitted_q__immediate,12,6,48,17,False,72,57,144,114,62,0,6.824990799999796,1.2066981999960262,1.05,0.95,fitted_q,immediate,12,16,0.3333333333333333,False,0.026002318036242977
+BV02_Shore70,s200220,fitted_q__fitted_q,12,6,48,48,True,421,398,842,796,418,118,41.85394869999436,7.926970200205687,1.05,0.95,fitted_q,fitted_q,12,16,0.3333333333333333,False,0.02566973039767717

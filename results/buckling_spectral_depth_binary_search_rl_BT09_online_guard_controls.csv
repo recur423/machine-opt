@@ -1,0 +1,3 @@
+case,target,policy,steps,verified_steps,complete,coarse_checks,fine_checks,gain
+BT09,s100110,immediate,48,48,True,1102,189,0.3161932562668337
+BT09,s100110,energy_margin_beam,48,48,True,1102,189,0.3161932562668337

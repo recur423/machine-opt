@@ -1,0 +1,17 @@
+case,steps,transitions,coarse_edges,joint_edges,orig_depth,refined_depth,orig_completed,refined_completed
+DS01,21,330,232,231,21,21,True,True
+DS02,24,231,201,200,24,24,True,True
+DS03,27,277,242,242,27,27,True,True
+DS04,30,805,309,306,30,30,True,True
+DS05,33,633,290,265,33,18,True,False
+DS06,36,1120,312,265,36,17,True,False
+DS07,39,532,369,369,39,39,True,True
+DS08,42,475,402,402,42,42,True,True
+EF01,21,311,100,94,12,12,False,False
+EF02,24,233,211,211,24,24,True,True
+EF03,27,287,233,232,27,27,True,True
+EF04,30,631,286,284,30,30,True,True
+EF05,33,405,304,302,33,33,True,True
+EF06,36,850,308,299,36,22,True,False
+EF07,39,542,422,422,39,39,True,True
+EF08,42,816,154,130,18,16,False,False

@@ -1,0 +1,195 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.92in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{1.3em}
+\title{Coarse-grid ranking reversals and budgeted verification in binary two-material topology optimization}
+\author{Research draft for author review}
+\date{2 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+A coarse elastic finite-element model may judge two equal-volume material layouts in an order that reverses under mesh refinement. We isolate this effect in binary two-material topology optimization by preserving the material layout, supports, and integrated external traction under nested refinement. Across 1,522 distinct candidate pairs from three structural geometries and two experimentally characterized polymer combinations, increasing the analysis resolution from the design grid to an eightfold subdivision per coordinate reverses 137 pairs at a relative sign tolerance of $10^{-5}$. Fifty-two pairs reverse on all three fine grids. The difference between the two designs' discretization errors accounts for each reversal and localizes predominantly around changed material cells in six illustrative pairs. We derive candidate compliance intervals from the verified incumbent's kinematically admissible displacement and equilibrated stress. The resulting lower bound supports a screening rule with a prescribed candidate-pool regret, and a partial reanalysis can tighten it. We also evaluate finite-horizon fitted Q iteration under identical verification budgets. Unrestricted learned ordering underperforms coarse-compliance ordering on held-out tasks. Restricting decisions to near ties gives modest point improvements over coarse priority and identical regret to one-step regression. These results support mechanics-based screening and quantify the contribution of learned scheduling.
+\end{abstract}
+
+\noindent\textbf{Keywords}\quad two-material topology optimization, compliance, nested finite elements, complementary energy, reanalysis, offline reinforcement learning
+
+\section{Introduction}
+Binary two-material designs can differ in the locations of thin stiff ligaments, material junctions, and interruptions in load paths while satisfying the same phase-volume constraint. Their elastic compliance is commonly evaluated on a mesh that shares a resolution with the design variables. A refined displacement space can change the apparent advantage of one layout over another, especially when coarse compliance margins are small. This matters when a costly verification step can examine only a subset of a candidate pool.
+
+Goal-oriented adaptation has been used to control the compliance discretization error and refine structural topology \cite{bruggi,mezzadri}. Multiresolution and runtime-verification methods use low-cost analysis to guide design and reserve high-cost solves for selected states \cite{kesh,tatke}. Tatke and Kaczmarczyk use periodic fine analysis, acceptance rules, rollback, and a final fine-grid phase \cite{tatke}. Their transfer and filtering can also change the physical density field. We preserve each material field under refinement to identify the part of a ranking change attributable to displacement discretization.
+
+Minimum and complementary energy provide established routes to error estimation and certified reduced models \cite{prager,kerfriden,bertrand}. Structural reanalysis and early termination of iterative state solves are also established computational tools \cite{amir09,amir24,yano}. In engineering design, Chhabra and Warn use Q-learning to select model sequences alongside bounding rules \cite{chhabra}. We study a specific decision within this broader literature. The decision is which candidate binary distribution of two elastic materials warrants a fine verification given a currently verified layout. The contributions are a fixed-layout ranking audit under measured material constants, a paired energy analysis that explains and screens uncertain rankings, and a held-out comparison of physical rules and learned ordering under a common budget.
+
+\section{Elastic analysis and candidate generation}
+\subsection{Material law and nested discretization}
+The model assumes small-strain plane stress, perfectly bonded elastic phases, and a design-independent load. For a relaxed density variable $\rho_e$, the elemental constitutive tensor is
+\begin{equation}
+D_e(\rho_e)=D_{\rm soft}+\rho_e^3(D_{\rm stiff}-D_{\rm soft}),
+\qquad 0\leq \rho_e\leq 1.
+\end{equation}
+Each phase tensor uses its own Young's modulus and Poisson ratio. Table~\ref{tab:mat} gives the values taken from Supplementary Table S1 of Ubaid et al. \cite{ubaid}. Those values characterize materials measured in the source study. The layouts and structural responses here are numerical.
+
+\begin{table}[htbp]
+\centering
+\caption{Elastic parameters used for the material-calibrated numerical cases.}
+\label{tab:mat}
+\begin{tabular}{lrr}
+\toprule
+Phase & Young's modulus (MPa) & Poisson ratio \\
+\midrule
+VeroWhite & 2085 & 0.340 \\
+Shore95 & 46.0 & 0.440 \\
+TangoPlus & 0.63 & 0.495 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The analysis uses bilinear, fully integrated square elements and prescribed tractions over fixed boundary segments. We use $26\times14$ design elements for the cantilever and half MBB beam and a $22\times18$ grid with inactive cells for the L-shaped bracket. The cantilever and bracket have a clamped left boundary. The half MBB case uses the left symmetry constraint and a vertical restraint at the bottom right. The structural validation further includes a $28\times12$ three-point bending case with a pin, a roller, and a force patch on the top edge. Under refinement, a design cell's phase indicator is inherited by its children and the constrained coarse space is embedded in the fine space. The labels $2\times$, $4\times$, and $8\times$ denote subdivision factors along each coordinate.
+
+A length-weighted density filter and optimality criteria generate relaxed trajectories. At checkpoints, the highest-density cells are assigned to the stiff phase, rounding $0.42$ times the number of active design cells to the nearest integer. A pool consists of a common initial layout and layouts retained every 12 iterations from five realizations that vary initialization, filter radius, and allowed OC move. Comparisons keep the stiff cell count and physical loads fixed. Ranking counts collapse identical binary maps. This pool-generation procedure makes two discrete layouts with small coarse compliance gaps available for comparison while preserving the meaning of the high-fidelity objective.
+
+\subsection{Mechanism of the ranking change}
+Let $K_h(X)u_h(X)=f_h$ and $C_h(X)= f_h^\top u_h(X)$ on an analysis grid $h$ for a fixed layout $X$. With exact integration of the same material and force fields and with the coarse prolongation $P$,
+\begin{align}
+\delta(X)&=C_f(X)-C_c(X)
+ =\bigl(u_f(X)-Pu_c(X)\bigr)^\top K_f(X)
+  \bigl(u_f(X)-Pu_c(X)\bigr)\geq 0,\label{eq:gal}\\
+C_f(B)-C_f(A)&=C_c(B)-C_c(A)+\delta(B)-\delta(A). \label{eq:rank}
+\end{align}
+The first identity follows from Galerkin orthogonality. The coarse analysis underpredicts each layout's compliance. The sign of Eq.~\eqref{eq:rank} can change when the difference between discretization errors exceeds the coarse gap and has the opposite sign. We compute the element contributions to Eq.~\eqref{eq:gal}. Absolute variation of these contributions between layouts measures localization. The signed sum is the correction in Eq.~\eqref{eq:rank}.
+
+\section{Bounds and verification policies}
+\subsection{Reusing an elastic reference state}
+Partition the fine stiffness as $K_B=G^\top H_B G$ on the free displacement coordinates. $G$ maps nodal displacements to elastic element coordinates and $H_B$ is a block-diagonal positive definite material metric. A factorization of the unit element stiffness restricted to the strain subspace provides this representation for Q4 elements. If $u_A$ is the verified displacement of a reference design $A$, write $g_A=G u_A$ and $t_A=H_Ag_A$. Equilibrium is $G^\top t_A=f_f$. Minimum potential energy and complementary energy give
+\begin{align}
+L_B &= 2 f_f^\top u_A-g_A^\top H_B g_A \ \leq\ C_f(B),\\
+U_B &= t_A^\top H_B^{-1}t_A \ \geq\ C_f(B). \label{eq:bound}
+\end{align}
+The width of this initial pair interval is
+\begin{equation}
+U_B-L_B=g_A^\top(H_A-H_B)H_B^{-1}(H_A-H_B)g_A. \label{eq:gap}
+\end{equation}
+Equation~\eqref{eq:gap} explains the dependence on the reference strain field and on the inverse candidate material stiffness. Blocks with unchanged material give zero contribution. A hard-to-soft change can make an upper bound loose where the reference layout carried substantial load.
+
+The Galerkin coarse compliance is also a lower bound and can be combined by taking a maximum. Additional kinematically admissible displacements from a prolonged coarse increment, local displacement relaxation, or an iterative reanalysis can tighten the lower bound. Additional stresses of the form $t_A+z$ with $G^\top z=0$ can tighten the upper bound. The prototype computes the latter using small overlapping patches crossing material cell boundaries, with zero resultant force at each patch node. All bounds refer to a specified fine discretization. The algebra assumes exact equilibrium and exact arithmetic. The implementation checks solver residuals and uses a relative guard of $5\times10^{-7}$ to weaken numerical pruning.
+
+\subsection{Quality-controlled rejection}
+Let $C_\star$ denote the best explicitly verified value observed so far and $\epsilon\geq 0$ a design tolerance. A candidate may be discarded when $L_B>C_\star/(1+\epsilon)$. At the end of a fully evaluated or screened pool, the returned compliance satisfies
+\begin{equation}
+ C_\star \leq (1+\epsilon)\min_{B\in\mathcal P} C_f(B). \label{eq:ret}
+\end{equation}
+For each discarded candidate the inequality follows from its lower bound and the monotonic decrease of the verified incumbent. For each solved candidate it follows directly from the definition of the incumbent. If time expires while unresolved candidates remain, the lowest remaining valid lower bound and the verified incumbent delimit the unobserved optimum. Evaluations under fixed additional-solve budgets are compared empirically against the exhaustively evaluated pool.
+
+The reanalysis option initializes preconditioned conjugate gradients at $u_A$, reuses the reference stiffness factorization as the preconditioner, and evaluates the primal compliance lower bound $2 f_f^\top v-v^\top K_B v$ along the iterates. A candidate is screened as soon as this bound exceeds the threshold. A direct solve resolves the candidate when the prescribed iteration cap does not settle the comparison. Coarse-only bounds, reference bounds, a residual-terminated warm-start variant, and exhaustive fine analysis provide comparisons.
+
+\subsection{Learned ordering under a hard solve budget}
+Each action verifies one unresolved candidate. The decision state contains the known coarse compliances, phase-change and strain-energy fractions, the pair interval, the last verification result, and the remaining budget. The action reward is the decrease in incumbent fine compliance divided by the initial verified compliance. Training uses finite-horizon fitted Q iteration with tree regressors \cite{ernst}. The one-step regression model uses the same features and regressor and predicts only the immediate reward. Baselines also rank by coarse compliance, by lower or upper bounds, or uniformly at random. Physical rejection is shared. A held-out response is accessed by a policy only after the corresponding verification. The exhaustive reference is retained separately for measuring regret.
+
+\section{Results}
+\subsection{Ranking audit and material sensitivity}
+The first experiment generated 9,432 pairs from consecutive or nearby states along 36 relaxed optimization trajectories across three geometries. It produced zero ordering reversals at a relative sign tolerance of $10^{-5}$. This sampling scheme was therefore unsuitable for estimating a reversal classifier. The binary multistart experiment gave the ordering counts in Table~\ref{tab:rank}. Pair outcomes share layouts and loads, so the table summarizes these pools as a census of their candidate pairs.
+
+\begin{table}[htbp]
+\centering
+\caption{Ordering changes on nested grids among 1,522 distinct candidate pairs. Each comparison applies the stated tolerance to both relative compliance differences.}
+\label{tab:rank}
+\begin{tabular}{rrrrr}
+\toprule
+Tolerance & Coarse vs.\ $2\times$ & Coarse vs.\ $4\times$ & Coarse vs.\ $8\times$ & All three \\
+\midrule
+$10^{-5}$ & 52 & 84 & 137 & 52 \\
+$10^{-4}$ & 46 & 79 & 133 & 46 \\
+$10^{-3}$ & 22 & 48 & 109 & 22 \\
+$5{\times}10^{-3}$ & 1 & 16 & 53 & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At $8\times$, the maximum relative difference within a reversed pair was 3.20\%. Selecting the coarse-grid winner of an entire pool gave up to 1.89\% higher compliance than the best layout in that pool. These quantities measure different decisions. The first describes a pairwise reversal and the second describes the engineering cost of applying the coarse-only choice to a complete pool.
+
+Figure~\ref{fig:mech} illustrates the pair with VeroWhite and TangoPlus in the cantilever. On the coarse grid, layout A has 0.042\% higher compliance than B. On the $8\times$ Q4 grid it has 2.548\% lower compliance, and on a separately assembled triangulation it has 2.200\% lower compliance. With the two layouts fixed, the tested contrast values 10 and 20 straddle the sign change of the $4\times$ reference. This threshold belongs to the illustrated pair. Across six selected illustrative reversals, changed cells and their face-neighboring design cells account for 8.8--43.4\% of the area and 51.7--92.2\% of the sum of absolute changes in element discretization error. Independent T3 discretizations retained the reversal signs. The signs were also preserved when the soft modulus was varied by $\pm 10\%$ and the soft Poisson ratio by $\pm0.02$, capped at 0.499, for these six pairs. This parameter sweep is a sensitivity test of the assumed elastic law.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth]{results/material_mechanism.png}
+\caption{Mechanism for a fixed cantilever pair. Deep blue denotes the stiff phase and pale gray denotes the soft phase. The lower left panel uses the absolute element change in Eq.~\eqref{eq:gal}. The lower right panel varies the stiffness contrast with the two candidate layouts held fixed. Zero denotes equal compliance.}
+\label{fig:mech}
+\end{figure}
+
+\subsection{Verified candidate selection}
+For the material-calibrated cases on $4\times$ grids, the direct coarse lower bound removed 30 out of 156 factorization opportunities with the same final verified results as exhaustive selection across the common pools. Adding three reanalysis steps retained the same 126 factorization opportunities at zero requested regret. In an external three-point bending set at the same refinement, three steps reduced factorizations from 80 to 69, six steps reduced them to 61, and both returned the exhaustive answer. The aggregate times, including candidate generation, were 23.68 s for exhaustive selection and 23.62 s and 23.34 s for the two early-stop variants, respectively. At a requested tolerance of 0.5\%, the three-step method used 58 factorizations and happened to retain the same minimum on the external set. The verification-time median across three rotated execution orders was used in each bending case. These results support savings in factorization work on some problems. A larger runtime gain would require a favorable balance between assembly, triangular solves, and the strength of the bound.
+
+\subsection{Learning comparison}
+The unrestricted learner was fitted to 43,816 offline transitions from 142 training episodes and assessed in 92 held-out episodes, including 20 from a new beam family. Table~\ref{tab:rl} gives average regret relative to exhaustive choice. At two additional solves, the learned multi-step policy underperformed both coarse-priority selection and one-step regression. Three additional solves reduced its regret but left a clear gap to the simpler orderings. The unseen-family subset alone had mean regret below 0.01\% for both coarse priority and fitted Q at each budget. This subset provides little practical incentive for learning in the tested pools.
+
+\begin{table}[htbp]
+\centering
+\caption{Mean regret in percent over 92 unrestricted held-out candidate pools. All methods share the same physical rejection rule. The budgets exclude the already verified initial design.}
+\label{tab:rl}
+\begin{tabular}{lrrr}
+\toprule
+Priority & 1 additional solve & 2 additional solves & 3 additional solves \\
+\midrule
+Coarse compliance & 0.0818 & 0.0297 & 0.0221 \\
+Elastic lower bound & 0.0864 & 0.0401 & 0.0279 \\
+One-step regression & 0.9002 & 0.1078 & 0.0271 \\
+Fitted Q iteration & 0.9002 & 0.1277 & 0.0702 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Learning among near ties}
+A second experiment evaluated additional verification after all policies first verified the coarse-grid leader. The policies were limited to unresolved layouts within 1\% coarse compliance of that leader. This experiment used new load conditions or a new structural family, with 102 held-out episodes in 20 geometry--load--material groups. Fifty-six episodes retained at least two eligible layouts after the shared verification and 23 had an attainable additional gain above 0.01\%.
+
+\begin{table}[htbp]
+\centering
+\caption{Mean relative regret in percent over 102 near-tie holdouts. The budget counts solves after the shared coarse-leader verification.}
+\label{tab:tie}
+\begin{tabular}{lrrrr}
+\toprule
+Priority & 0 & 1 & 2 & 3 \\
+\midrule
+Coarse compliance & 0.02641 & 0.00646 & 0.00311 & 0.00000 \\
+Elastic lower bound & 0.02641 & 0.00431 & 0.00431 & 0.00000 \\
+One-step regression & 0.02641 & 0.00361 & 0.00156 & 0.00000 \\
+Fitted Q iteration & 0.02641 & 0.00361 & 0.00156 & 0.00000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At budgets of one and two, the point estimates favored learned ordering over coarse priority by 0.00285 and 0.00154 percentage points, respectively. Exploratory 95\% percentile intervals obtained by resampling the 20 complete geometry--load--material groups were $[-0.00159,0.01053]$ and $[-0.00053,0.00535]$ percentage points. The fitted Q and immediate-reward schemes returned identical per-episode regret at both budgets. The learned gain over coarse priority is small and uncertain, and the near-tie experiment gives equal terminal quality for the two learning objectives.
+
+\section{Discussion}
+The mesh-induced ordering error can persist after several levels of refinement and under a different element family. It can arise even when coarse compliance correctly identifies the best of many easier candidates. This motivates focusing expensive verification on decisions with small coarse margins or ambiguous paired bounds. The material interval in Eq.~\eqref{eq:gap} also identifies a reason simple upper-bound ordering can perform poorly. The incumbent's equilibrated stresses become an overly conservative trial for soft replacements along strongly loaded material paths.
+
+The observed ranking errors apply to fixed two-phase layouts under linear, perfectly bonded plane-stress assumptions. Manufactured features would introduce dimensional variation, imperfect phase bonding, anisotropy, and potentially time-dependent soft phases. Measuring actual printed layouts would address these factors. Three-point bending on manufactured multimaterial layouts provides a related validation route \cite{montemurro}. The present numerical tests use idealized fixtures and retain the binary map during refinement. Extending the findings to a three-dimensional problem, a manufacturing-driven topology representation, or a stress-constrained objective would require additional tests.
+
+The adaptive screening results concern a common generated pool. A closed-loop optimizer with material changes fed back to its state can yield different pools. The published M4 method combines rollback and fine-grid cleanup \cite{tatke}; these operations are outside the present common-pool baseline. Larger candidate ensembles, cheaper preconditioners, and controlled three-dimensional holdouts are appropriate settings for evaluating the cost trade-off. For the learning results, offline data generation and fitting add cost. The present results characterize the incremental value of learning under matched verification budgets for this finite-discrete selection task.
+
+\section{Conclusion}
+Material contrast and localization of displacement discretization error can reverse the ranking of equal-volume binary layouts. Retaining the same material distribution across nested analysis grids makes that mechanism identifiable. Paired primal and complementary energy bounds can verify exclusions with a stated candidate-pool objective tolerance, subject to the reference-grid and equilibrium assumptions. In the tested regimes, coarse-priority ordering with mechanics-based screening is a strong baseline and the two learning objectives provide identical final regret when a near-tie guard is used. The physical ranking mechanism and its numerical validation support the structural contribution.
+
+\section*{Reproducibility}
+The accompanying project contains the Python finite-element implementation, deterministic initializations, candidate-pair records, holdout comparisons, and plotting scripts. Public source material constants are cited in Table~\ref{tab:mat}. Manuscript preparation used AI-assisted code generation, literature organization, and writing. Author verification and venue-specific disclosure are pending.
+
+\begin{thebibliography}{12}
+\bibitem{bruggi} M. Bruggi and M. Verani. A fully adaptive topology optimization algorithm with goal-oriented error control. \emph{Computers \& Structures} 89, 1481--1493 (2011). \href{https://doi.org/10.1016/j.compstruc.2011.05.003}{doi:10.1016/j.compstruc.2011.05.003}.
+\bibitem{mezzadri} F. Mezzadri and X. Qian. Density gradient-based adaptive refinement of analysis mesh for efficient multiresolution topology optimization. \emph{International Journal for Numerical Methods in Engineering} 123, 465--504 (2022). \href{https://doi.org/10.1002/nme.6863}{doi:10.1002/nme.6863}.
+\bibitem{kesh} V. Keshavarzzadeh, R. M. Kirby and A. Narayan. Parametric topology optimization with multiresolution finite element models. \emph{International Journal for Numerical Methods in Engineering} (2019). \href{https://doi.org/10.1002/nme.6063}{doi:10.1002/nme.6063}.
+\bibitem{tatke} N. Tatke and J. Kaczmarczyk. Multifidelity topology optimization with runtime verification and acceptance control: Benchmark study in 2D and 3D. \emph{Materials} 19, 769 (2026). \href{https://doi.org/10.3390/ma19040769}{doi:10.3390/ma19040769}.
+\bibitem{prager} W. Prager and J. L. Synge. Approximations in elasticity based on the concept of function space. \emph{Quarterly of Applied Mathematics} 5, 241--269 (1947). \href{https://doi.org/10.1090/qam/25902}{doi:10.1090/qam/25902}.
+\bibitem{kerfriden} P. Kerfriden, J. J. Ródenas and S. P.-A. Bordas. Certification of projection-based reduced order modelling in computational homogenisation by the constitutive relation error. \emph{International Journal for Numerical Methods in Engineering} (2014). \href{https://doi.org/10.1002/nme.4588}{doi:10.1002/nme.4588}.
+\bibitem{bertrand} F. Bertrand, B. Kober, M. Moldenhauer and G. Starke. Weakly symmetric stress equilibration and a posteriori error estimation for linear elasticity. \emph{Numerical Methods for Partial Differential Equations} (2021). \href{https://doi.org/10.1002/num.22741}{doi:10.1002/num.22741}.
+\bibitem{amir09} O. Amir, M. P. Bendsøe and O. Sigmund. Approximate reanalysis in topology optimization. \emph{International Journal for Numerical Methods in Engineering} 78, 1474--1491 (2009). \href{https://doi.org/10.1002/nme.2536}{doi:10.1002/nme.2536}.
+\bibitem{amir24} O. Amir. One-shot procedures for efficient minimum compliance topology optimization. \emph{Structural and Multidisciplinary Optimization} 67, 39 (2024). \href{https://doi.org/10.1007/s00158-024-03763-5}{doi:10.1007/s00158-024-03763-5}.
+\bibitem{yano} M. Yano, T. Huang and M. J. Zahr. A globally convergent method to accelerate topology optimization using on-the-fly model reduction. \emph{Computer Methods in Applied Mechanics and Engineering} 375, 113635 (2021). \href{https://doi.org/10.1016/j.cma.2020.113635}{doi:10.1016/j.cma.2020.113635}.
+\bibitem{chhabra} J. P. S. Chhabra and G. P. Warn. A method for model selection using reinforcement learning when viewing design as a sequential decision process. \emph{Structural and Multidisciplinary Optimization} 59, 1521--1542 (2019). \href{https://doi.org/10.1007/s00158-018-2145-6}{doi:10.1007/s00158-018-2145-6}.
+\bibitem{ubaid} J. Ubaid, B. L. Wardle and S. Kumar. Strength and performance enhancement of multilayers by spatial tailoring of adherend compliance and morphology via multimaterial jetting additive manufacturing. \emph{Scientific Reports} 8, 13592 (2018). \href{https://doi.org/10.1038/s41598-018-31819-2}{doi:10.1038/s41598-018-31819-2}.
+\bibitem{ernst} D. Ernst, P. Geurts and L. Wehenkel. Tree-based batch mode reinforcement learning. \emph{Journal of Machine Learning Research} 6, 503--556 (2005). \href{https://www.jmlr.org/papers/v6/ernst05a.html}{Publisher record}.
+\bibitem{montemurro} M. Montemurro, G. Alaimo, E. Panettieri, A. Catapano, M. Carraturo and F. Auricchio. Design of multi-material structures using material jetting technology: Topology optimisation, numerical analysis and experiments. \emph{Composite Structures} 330, 117838 (2024). \href{https://doi.org/10.1016/j.compstruct.2023.117838}{doi:10.1016/j.compstruct.2023.117838}.
+\end{thebibliography}
+\end{document}
+

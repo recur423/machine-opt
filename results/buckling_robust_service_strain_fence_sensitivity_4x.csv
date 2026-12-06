@@ -1,0 +1,4 @@
+variant,kept,excluded,learned_minus_adaptive,learned_minus_completion
+main,10,"V01b,V03b,V04b,V05b,V06b,V07b",-19.562204907784093,-21.003754111177642
+tight,10,"V01b,V03b,V04b,V05b,V06b,V07b",5.680325504442678,0.0
+committed,10,"V01b,V03b,V04b,V05b,V06b,V07b",0.0,0.0

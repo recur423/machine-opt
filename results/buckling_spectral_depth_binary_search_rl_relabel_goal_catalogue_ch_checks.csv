@@ -1,0 +1,8 @@
+case,scenario,division,first_query_prefix_equal,warm_query_sequence_equal,warm_route_equal,physical_values_equal,max_relative_error
+CH01_Shore70,lower_clamp,4,True,True,True,True,2.3314683517128287e-14
+CH01_Shore95,upper_clamp,4,True,True,True,True,1.7319479184152442e-13
+CH02_Shore70,upper_clamp,4,True,True,True,True,1.0125233984581428e-13
+CH02_Shore95,lower_clamp,4,True,True,True,True,8.688605390716475e-13
+CH03_Shore70,lower_clamp,4,True,True,True,True,4.163336342344337e-13
+CH03_Shore95,upper_clamp,4,True,True,True,True,3.1541436129600697e-12
+CH04_Shore70,upper_clamp,4,True,True,True,True,1.7985612998927536e-14

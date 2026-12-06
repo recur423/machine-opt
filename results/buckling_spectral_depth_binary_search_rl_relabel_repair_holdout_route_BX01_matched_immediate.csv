@@ -1,0 +1,13 @@
+case,target,method,step,removed,added
+BX01,s200110,matched_immediate,0,0,0
+BX01,s200110,matched_immediate,1,128,256
+BX01,s200110,matched_immediate,2,192,536871168
+BX01,s200110,matched_immediate,3,448,536871172
+BX01,s200110,matched_immediate,4,960,536875268
+BX01,s200110,matched_immediate,5,1984,536875270
+BX01,s200110,matched_immediate,6,2016,17716744454
+BX01,s200110,matched_immediate,7,4064,17716752646
+BX01,s200110,matched_immediate,8,8160,17716769030
+BX01,s200110,matched_immediate,9,8176,22011736326
+BX01,s200110,matched_immediate,10,274877915120,90731213062
+BX01,s200110,matched_immediate,11,412316868592,365609120006

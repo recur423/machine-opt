@@ -1,0 +1,17 @@
+family,material,warm,method,first,terminal,unique_coarse_factorizations,additional_fine_factorizations,coarse_seconds
+cantilever,VeroWhite–Shore70,31,fitted_two,15,0.1947059436793843,59,2,0.5382853999908548
+cantilever,VeroWhite–Shore70,31,additive_top1,4,0.19634514418852067,58,2,0.5236099000030663
+cantilever,VeroWhite–Shore70,31,additive_top4,15,0.1947059436793843,145,2,1.4236755000019912
+cantilever,VeroWhite–Shore70,31,full_search,15,0.1947059436793843,641,2,5.669698399986373
+mbb,VeroWhite–Shore70,31,fitted_two,4,1.0,63,2,0.575896800000919
+mbb,VeroWhite–Shore70,31,additive_top1,4,1.0,63,2,0.5637030999932904
+mbb,VeroWhite–Shore70,31,additive_top4,4,1.0,144,2,1.2779014999978244
+mbb,VeroWhite–Shore70,31,full_search,4,1.0,715,2,6.565240600000834
+bracket,VeroWhite–Shore70,31,fitted_two,11,0.33492108592603814,61,2,0.49927619998925366
+bracket,VeroWhite–Shore70,31,additive_top1,11,0.33492108592603814,61,2,0.4884797999984585
+bracket,VeroWhite–Shore70,31,additive_top4,4,0.33474825230136124,130,2,1.0518161999934819
+bracket,VeroWhite–Shore70,31,full_search,4,0.33474825230136124,631,2,5.076139200013131
+threepoint,VeroWhite–Shore70,31,fitted_two,12,0.17103938694719903,57,2,0.46261560000129975
+threepoint,VeroWhite–Shore70,31,additive_top1,1,0.1625687441322398,59,2,0.46366239999770187
+threepoint,VeroWhite–Shore70,31,additive_top4,11,0.1625687441322398,140,2,1.1895741000189446
+threepoint,VeroWhite–Shore70,31,full_search,11,0.1625687441322398,574,2,5.007461900007911

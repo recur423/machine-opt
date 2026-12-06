@@ -1,0 +1,9 @@
+case,geometry,target,division,radius,steps,material,span,bias,anchor_qualified,route_exists,independent,old_measurements,total_measurements,seconds
+CA03_Shore70,CA03,s000200,8,0,5,Shore70,15,-0.076,True,True,True,2,32,95.62761759999557
+CA03_Shore70,CA03,s000200,8,1,5,Shore70,15,-0.076,True,True,True,32,120,231.0467604000005
+CA03_Shore95,CA03,s000200,8,0,5,Shore95,15,-0.076,True,True,True,2,32,82.84225679999508
+CA03_Shore95,CA03,s000200,8,1,5,Shore95,15,-0.076,True,True,True,32,120,239.68089989999135
+CA04_Shore70,CA04,s200000,8,0,6,Shore70,18,0.091,True,False,True,16,64,59.08233910000126
+CA04_Shore70,CA04,s200000,8,1,6,Shore70,18,0.091,True,True,True,64,328,115.37092090000806
+CA04_Shore95,CA04,s200000,8,0,6,Shore95,18,0.091,True,True,True,2,64,62.89481230000092
+CA04_Shore95,CA04,s200000,8,1,6,Shore95,18,0.091,True,True,True,192,328,138.06836479999765

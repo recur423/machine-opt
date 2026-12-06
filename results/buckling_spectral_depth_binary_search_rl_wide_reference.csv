@@ -1,0 +1,3 @@
+case,target,method,quota,beam,steps,coarse_prefix,complete_coarse,trial_layouts,successful_layouts,static_candidate_solves,spectrum_candidate_solves,projection_factorizations,pruning_hits,elapsed,projection_seconds,soft_compliance_cap,buckling_floor,verified_prefix,progress_4x,first_failure,complete_4x,verified_gain
+BT03,s020220,energy,160,8,30,30,True,4228,3268,8456,7958,466,0,195.27769820000685,5.7528754002123605,1.05,0.95,30,1.0,False,True,0.3778340856054432
+BT09,s100110,energy,160,8,48,48,True,7095,5513,14190,14146,754,0,736.2690708000009,17.20787540009769,1.05,0.95,19,0.3958333333333333,True,False,-0.010593488513909177

@@ -1,0 +1,5 @@
+case,target,group,steps,fully_verified,min_new_actions,layouts_outside_original_4x_archive,actual_new_4x_rechecks,rejected_original_states,proposals,endpoint_gain
+DS05,s000211,connected_pool,33,True,15,33,0,0,1,0.7100770096852385
+DS05,s000211,all_exact_pool,33,True,8,31,5,0,1,0.7100770096852385
+EF06,s220100,connected_pool,36,True,14,36,0,0,1,0.13452347857794877
+EF06,s220100,all_exact_pool,36,True,13,36,0,0,1,0.13452347857794877

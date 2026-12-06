@@ -1,0 +1,7 @@
+noise,method,baseline,mean_pp,low,high,wins,losses
+0.012,learned_adaptive,physics_adaptive,-0.00039379176584750054,-0.0011813752975425016,0.0,0,1
+0.012,learned_adaptive,learned_immediate,4.726752771156377,-2.799806743656111,13.501326139802186,2,3
+0.012,learned_adaptive,same_first_ignore_signal,0.0,0.0,0.0,0,0
+0.012,physics_adaptive,physics_blind,0.0,0.0,0.0,0,0
+0.012,physics_adaptive,physics_immediate,1.8036115986050447,-4.196938294105337,9.607379298154624,2,1
+0.012,physics_adaptive,pure_information,9.089106836083015,0.4632973851335498,18.866648919851542,4,1

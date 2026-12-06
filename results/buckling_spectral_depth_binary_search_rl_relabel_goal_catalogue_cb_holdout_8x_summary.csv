@@ -1,0 +1,5 @@
+case,scenario,target,verified_8x,steps,max_axial,max_lateral,min_buckling,final_buckling
+CB02_Shore70,joint,s000002,True,6,1.0,1.0,1.0,1.004692718667451
+CB02_Shore70,joint,s000020,False,6,1.0502435524576508,1.0,1.0,1.008500314741933
+CB02_Shore70,joint,s020000,True,6,1.0394956844601217,1.0,1.0,1.0118755695654458
+CB07_Shore95,support,s020000,True,6,1.0322035983160676,1.0,1.0,1.0294717813898715

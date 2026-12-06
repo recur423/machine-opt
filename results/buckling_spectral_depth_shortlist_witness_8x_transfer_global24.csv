@@ -1,0 +1,7 @@
+case,policy,gain,risk
+GH06,fitted_immediate,0.17014372005926248,0.0
+GH06,fitted_q,0.56029261108625,0.0
+GH06,path_expected,0.17014372005926248,0.0
+GH12,fitted_immediate,-0.1502580769668987,0.0
+GH12,fitted_q,-0.08546976758659253,0.0
+GH12,path_expected,0.2222944845377538,0.0

@@ -1,0 +1,4 @@
+method,query_seconds,raw_full_calls,refused_by_certificate,setup_seconds,total_seconds
+project_only,158.49095509997278,48,12,12.416347499980475,170.90730259995325
+project_then_two,159.97356810008932,48,12,12.416347499980475,172.3899156000698
+projection_direct_reference,173.09092950000195,60,0,0.0,173.09092950000195

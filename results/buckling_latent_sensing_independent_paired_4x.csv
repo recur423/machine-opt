@@ -1,0 +1,7 @@
+cohort,method,baseline,delta_pp,low,high,wins,losses
+comparison,learned_chance,mechanical_chance,0.0,0.0,0.0,0,0
+comparison,learned_chance,matched_blind,0.0,0.0,0.0,0,0
+comparison,mechanical_chance,mechanical_both,0.0,0.0,0.0,0,0
+enriched,learned_chance,mechanical_chance,-0.0035875448839858826,-0.010762634651957648,0.0,0,1
+enriched,learned_chance,matched_blind,1.038906284344173,-0.05953181245647553,3.074471463945807,2,1
+enriched,mechanical_chance,mechanical_both,1.0679303173343029,0.0,3.072245853765905,2,0

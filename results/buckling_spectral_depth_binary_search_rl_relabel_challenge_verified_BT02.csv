@@ -1,0 +1,3 @@
+case,target,method,quota,beam,steps,coarse_prefix,complete_coarse,trial_layouts,successful_layouts,static_candidate_solves,spectrum_candidate_solves,projection_factorizations,pruning_hits,elapsed,projection_seconds,soft_compliance_cap,buckling_floor,verified_prefix,progress_4x,complete_4x,gain_4x
+BT02,s112000,relabel_immediate,12,6,27,12,False,156,137,312,290,144,32,10.913721199991414,1.9120041000278434,1.05,0.95,10,0.37037037037037035,False,0.03722232864177877
+BT02,s112000,relabel_q,12,6,27,11,False,144,126,288,264,134,0,9.45360150000488,1.759105900011491,1.05,0.95,11,0.4074074074074074,False,0.015630572503746665

@@ -1,0 +1,2 @@
+train_episodes,held_episodes,transitions,mixed_generation_s,fit_s,coarse_margin
+142,102,650,93.73990420001792,0.5810394000145607,0.01

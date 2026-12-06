@@ -1,0 +1,4 @@
+case,source,target,completed,total,reached,checked,certified_pruning_instances,max_axial,max_lateral,min_buckling,all_steps_passed
+LM01,s000000,s020220,True,24,24,1373,0,1.0391611188968293,1.0,1.0,True
+LM05,s000000,s220020,True,36,36,2258,0,1.0045809966394845,1.0,1.0,True
+EF04,s000000,s112000,True,30,30,1916,0,1.0,1.0069610218304208,0.9662212925912014,True

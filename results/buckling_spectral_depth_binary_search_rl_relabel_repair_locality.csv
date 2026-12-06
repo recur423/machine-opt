@@ -1,0 +1,9 @@
+case,target,method,steps,max_columns,mean_columns,total_columns,cross_row_total,same_column
+DS05,s000211,energy,33,25,9.575757575757576,316,76,1
+DS05,s000211,relabel_q,33,25,9.696969696969697,320,78,1
+DS05,s000211,repair_fewest_edges,33,25,9.575757575757576,316,78,1
+DS05,s000211,measured_graph_local_min,33,25,8.787878787878787,290,74,1
+EF06,s220100,energy,36,12,4.5,162,172,4
+EF06,s220100,relabel_q,36,13,4.777777777777778,172,172,3
+EF06,s220100,repair_fewest_edges,36,12,4.444444444444445,160,172,5
+EF06,s220100,measured_graph_local_min,36,12,3.9444444444444446,142,172,5

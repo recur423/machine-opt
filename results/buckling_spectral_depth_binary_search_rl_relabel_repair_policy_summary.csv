@@ -1,0 +1,4 @@
+name,edges,valid,target_examples,ds05_connected,ef06_connected,mean_bellman_target,mean_graph_target
+archive,8478,4249,84,False,False,0.17878147809001774,0.27238675834892423
+matched,8537,4308,84,False,False,0.17764208190843264,0.27157251136874827
+repair,8537,4308,84,True,True,0.1812177060466172,0.28208614180482805

@@ -1,0 +1,5 @@
+case,scenario,target,verified_8x,steps,max_axial,max_lateral,min_buckling,final_buckling
+CE01_Shore70,lower_load,s000002,True,8,1.0,1.0004664405566142,1.0,1.0078502593461744
+CE01_Shore70,lower_load,s200000,True,8,1.0,1.0,1.0,1.1258282715410657
+CE02_Shore95,upper_load,s000200,True,9,1.0085694459737975,1.0,1.0,1.0133598295954265
+CE02_Shore95,upper_load,s200000,True,9,1.0,1.0,1.0,1.1062553014278143

@@ -1,0 +1,9 @@
+case,geometry,material,scenario,bias,division,query_budget,endpoint_floor,portfolio,policy,candidates,qualified_targets,verified_routes,verified_targets,max_pairwise_difference,exact_queries,coarse_terminal_screen
+CE01_Shore70,CE01,Shore70,lower_load,-0.18,4,24,1.0,ranked,original_q,s200000|s000200|s000002,2,2,s200000|s000002,32,17,12
+CE01_Shore70,CE01,Shore70,upper_load,0.18,4,24,1.0,ranked,original_q,s200000|s000002|s020000,3,3,s200000|s000002|s020000,32,24,12
+CE01_Shore95,CE01,Shore95,lower_load,-0.18,4,24,1.0,ranked,original_q,s200000|s000200|s000020,3,3,s200000|s000200|s000020,32,24,12
+CE01_Shore95,CE01,Shore95,upper_load,0.18,4,24,1.0,ranked,original_q,s200000|s020000|s002000,3,3,s200000|s020000|s002000,32,24,12
+CE02_Shore70,CE02,Shore70,lower_load,-0.18,4,24,1.0,ranked,original_q,s000200|s200000|s002000,3,2,s000200|s200000,36,24,12
+CE02_Shore70,CE02,Shore70,upper_load,0.18,4,24,1.0,ranked,original_q,s200000|s000200|s000001,2,2,s200000|s000200,36,19,12
+CE02_Shore95,CE02,Shore95,lower_load,-0.18,4,24,1.0,ranked,original_q,s000200|s200000|s002000,3,2,s000200|s200000,36,24,12
+CE02_Shore95,CE02,Shore95,upper_load,0.18,4,24,1.0,ranked,original_q,s200000|s000200|s020000,3,2,s200000|s000200,36,24,12

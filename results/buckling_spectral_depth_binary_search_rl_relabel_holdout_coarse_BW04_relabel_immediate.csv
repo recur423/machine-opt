@@ -1,0 +1,2 @@
+case,target,method,quota,beam,steps,coarse_prefix,complete_coarse,trial_layouts,successful_layouts,static_candidate_solves,spectrum_candidate_solves,projection_factorizations,pruning_hits,elapsed,projection_seconds,soft_compliance_cap,buckling_floor
+BW04,s020022,relabel_immediate,12,6,39,39,True,457,457,914,914,458,0,38.774284300001455,7.307520299917087,1.05,0.95

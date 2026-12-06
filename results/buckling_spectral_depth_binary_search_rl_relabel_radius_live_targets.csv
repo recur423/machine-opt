@@ -1,0 +1,3 @@
+geometry,target,positive_admissible,expected_gain
+BZ01,s200000,1,0.001928466350896052
+BZ02,s002000,3,0.014866237636033786

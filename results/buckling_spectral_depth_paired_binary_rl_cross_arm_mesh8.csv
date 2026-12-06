@@ -1,0 +1,2 @@
+case,target,method,category,steps,verified_steps_8x,complete_8x,min_buckling_8x,max_axial_8x,max_lateral_8x,target_gain_8x
+BV03_Shore95,s220100,immediate,control_only,51,51,True,1.0,1.0290264126138935,1.0037203983886538,0.13282459088455023

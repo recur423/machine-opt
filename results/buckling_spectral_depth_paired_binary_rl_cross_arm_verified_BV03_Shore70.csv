@@ -1,0 +1,5 @@
+case,target,method,quota,beam,steps,coarse_prefix,complete_coarse,trial_layouts,successful_layouts,static_candidate_solves,spectrum_candidate_solves,projection_factorizations,pruning_hits,elapsed,projection_seconds,soft_compliance_cap,buckling_floor,geometry,material,verified_prefix,progress_4x,complete_4x,gain_4x
+BV03_Shore70,s220100,energy,12,6,51,51,True,601,569,1202,1138,596,961,59.88049169999431,12.313914399928763,1.05,0.95,BV03,Shore70,10,0.19607843137254902,False,0.0013542708513767376
+BV03_Shore70,s220100,energy_margin,12,6,51,51,True,601,566,1202,1132,592,1323,58.63369189998775,12.231085500010522,1.05,0.95,BV03,Shore70,9,0.17647058823529413,False,-0.0026519371864924812
+BV03_Shore70,s220100,immediate,12,6,51,51,True,598,541,1196,1082,578,565,62.04012109999894,11.56475409984705,1.05,0.95,BV03,Shore70,24,0.47058823529411764,False,0.009726660175643609
+BV03_Shore70,s220100,fitted_q,12,6,51,24,False,300,268,600,536,276,553,30.757657299996936,5.820266899914714,1.05,0.95,BV03,Shore70,20,0.39215686274509803,False,-0.007688294896143977

@@ -1,0 +1,4 @@
+case,target,steps,cut_step,accessible_before,accessible_after,alternative_states,bridge_edges,tested_routes,full_route_found,new_layouts_4x,failed_nodes_added
+DS05,s000211,33,19,5,0,0,0,0,False,0,0
+DS06,s200220,36,14,3,0,0,0,0,False,0,0
+EF06,s220100,36,21,6,1,5,0,0,False,5,5
